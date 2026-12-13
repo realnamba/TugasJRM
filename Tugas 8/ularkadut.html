@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SOLARA // SNEK — Tactile Studio Edition</title>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        linen: '#f2ede4',
+                        ivory: '#faf7f2',
+                        sand: '#e8e0d2',
+                        taupe: '#6e6559',
+                        espresso: '#231f1b',
+                        sage: '#4d7c5b',
+                        'sage-soft': '#dce8de',
+                        terracotta: '#c85a3f',
+                        'terracotta-soft': '#f7e2dc',
+                        ochre: '#d48c28',
+                        'ochre-soft': '#faecd6',
+                        slate: '#5e6f8c',
+                        'slate-soft': '#e2e7f0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-linen: #f2ede4;
+            --surface-ivory: #faf7f2;
+            --border-sand: #ddd4c5;
+            --ink-espresso: #231f1b;
+            --ink-taupe: #6e6559;
+            --shadow-card: 0 10px 30px -10px rgba(35, 31, 27, 0.10), 0 2px 6px -1px rgba(35, 31, 27, 0.05);
+            --shadow-btn: 0 2px 6px rgba(35, 31, 27, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-linen);
+            background-image:
+                radial-gradient(at 15% 15%, rgba(212, 140, 40, 0.07) 0px, transparent 50%),
+                radial-gradient(at 85% 85%, rgba(77, 124, 91, 0.08) 0px, transparent 50%);
+            color: var(--ink-espresso);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            overflow-x: hidden;
+        }
+
+        .studio-card {
+            background-color: var(--surface-ivory);
+            border: 1px solid var(--border-sand);
+            border-radius: 20px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .studio-inset {
+            background-color: #efe9de;
+            border: 1px solid #dfd6c7;
+            border-radius: 14px;
+        }
+
+        .tactile-btn {
+            border: 1px solid #d5cbb9;
+            border-radius: 12px;
+            box-shadow: var(--shadow-btn);
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tactile-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 12px rgba(35, 31, 27, 0.10);
+        }
+
+        .tactile-btn:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: 0 1px 2px rgba(35, 31, 27, 0.06);
+        }
+
+        .tactile-btn.active {
+            background-color: var(--ink-espresso) !important;
+            color: var(--surface-ivory) !important;
+            border-color: var(--ink-espresso) !important;
+        }
+
+        /* Screen Shake Animation on Impact */
+        @keyframes impactShake {
+
+            0%,
+            100% {
+                transform: translate(0, 0);
+            }
+
+            20% {
+                transform: translate(-6px, 4px);
+            }
+
+            40% {
+                transform: translate(6px, -4px);
+            }
+
+            60% {
+                transform: translate(-4px, -3px);
+            }
+
+            80% {
+                transform: translate(4px, 3px);
+            }
+        }
+
+        .shake-arena {
+            animation: impactShake 0.32s cubic-bezier(.36, .07, .19, .97) both;
+        }
+
+        /* Matte Fever Border Pulse (No Neon) */
+        @keyframes feverPulse {
+
+            0%,
+            100% {
+                border-color: #d48c28;
+                box-shadow: var(--shadow-card);
+            }
+
+            50% {
+                border-color: #c85a3f;
+                box-shadow: 0 14px 34px -10px rgba(200, 90, 63, 0.24);
+            }
+        }
+
+        .fever-active {
+            animation: feverPulse 0.8s ease-in-out infinite;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            touch-action: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- TWO-COLUMN ASYMMETRIC STUDIO WORKSPACE -->
+    <div class="w-full max-w-[920px] grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-5 items-stretch">
+
+        <!-- LEFT COLUMN: MAIN ARENA STAGE -->
+        <main id="arenaShell" class="studio-card p-4 sm:p-5 flex flex-col justify-between gap-3.5 transition-colors">
+            <!-- Slim Stage Header -->
+            <div class="flex items-center justify-between px-1">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-sage inline-block"></span>
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-taupe">Arena
+                        20×20</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span id="chillStatus"
+                        class="hidden font-mono text-[10px] font-bold bg-slate-soft text-slate border border-slate/30 px-2.5 py-0.5 rounded-full">CHILL
+                        ACTIVE</span>
+                    <span id="feverTag"
+                        class="hidden font-mono text-[10px] font-bold bg-terracotta text-ivory px-2.5 py-0.5 rounded-full">FEVER
+                        5x</span>
+                </div>
+            </div>
+
+            <!-- Square Canvas Frame -->
+            <div
+                class="relative w-full aspect-square rounded-2xl border border-[#d6ccb9] bg-[#ebe4d7] overflow-hidden shadow-inner">
+                <canvas id="gameCanvas" width="440" height="440"></canvas>
+
+                <!-- START OVERLAY -->
+                <div id="startOverlay"
+                    class="absolute inset-0 bg-ivory/92 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
+                    <span
+                        class="bg-ochre-soft text-ochre border border-ochre/30 font-mono text-[11px] font-bold px-3 py-1 rounded-full mb-3">
+                        SIAP BERBURU?
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso">Pilih Skin Ular</h2>
+                    <p class="text-xs sm:text-sm text-taupe mt-1.5 max-w-xs leading-relaxed">
+                        Makan beruntun untuk mengaktifkan <strong class="text-espresso">Combo 5x Fever</strong>.
+                    </p>
+
+                    <!-- Snake Skin Selector -->
+                    <div class="grid grid-cols-3 gap-2.5 my-5 w-full max-w-xs">
+                        <button type="button" data-skin="mint"
+                            class="skin-btn tactile-btn bg-sage-soft text-espresso py-2.5 px-2 flex flex-col items-center active">
+                            <span class="w-5 h-5 rounded-full bg-sage border border-espresso/20 block mb-0.5"></span>
+                            <span class="font-mono text-[10px] font-bold tracking-wide">MATCHA</span>
+                        </button>
+                        <button type="button" data-skin="coral"
+                            class="skin-btn tactile-btn bg-terracotta-soft text-espresso py-2.5 px-2 flex flex-col items-center">
+                            <span
+                                class="w-5 h-5 rounded-full bg-terracotta border border-espresso/20 block mb-0.5"></span>
+                            <span class="font-mono text-[10px] font-bold tracking-wide">CORAL</span>
+                        </button>
+                        <button type="button" data-skin="gold"
+                            class="skin-btn tactile-btn bg-ochre-soft text-espresso py-2.5 px-2 flex flex-col items-center">
+                            <span class="w-5 h-5 rounded-full bg-ochre border border-espresso/20 block mb-0.5"></span>
+                            <span class="font-mono text-[10px] font-bold tracking-wide">SOLAR</span>
+                        </button>
+                    </div>
+
+                    <!-- Item Legend -->
+                    <div class="flex flex-wrap justify-center gap-2 mb-5 font-mono text-[10px] font-bold text-espresso">
+                        <span class="bg-linen border border-[#d6ccb9] px-2.5 py-1 rounded-full">● BERRY +10</span>
+                        <span class="bg-ochre-soft border border-ochre/30 px-2.5 py-1 rounded-full">◆ SUNFRUIT
+                            +50</span>
+                        <span class="bg-slate-soft border border-slate/30 px-2.5 py-1 rounded-full">★ CHILL HERB</span>
+                    </div>
+
+                    <button type="button" id="startBtn"
+                        class="tactile-btn bg-sage text-ivory border-sage px-8 py-3 text-sm sm:text-base tracking-wide rounded-xl">
+                        ▶ MULAI MAIN
+                    </button>
+                </div>
+
+                <!-- PAUSE OVERLAY -->
+                <div id="pauseOverlay"
+                    class="hidden absolute inset-0 bg-linen/90 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
+                    <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-taupe mb-1">Jeda
+                        Sejenak</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-espresso">Game Dipaus</h2>
+                    <p class="text-xs text-taupe mt-1.5 mb-6">Tekan SPASI atau tombol di bawah untuk lanjut</p>
+                    <button type="button" id="resumeBtn"
+                        class="tactile-btn bg-espresso text-ivory border-espresso px-7 py-2.5 text-sm uppercase tracking-wide">
+                        ▶ LANJUTKAN
+                    </button>
+                </div>
+
+                <!-- GAME OVER OVERLAY -->
+                <div id="gameOverOverlay"
+                    class="hidden absolute inset-0 bg-ivory/94 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center z-20">
+                    <span
+                        class="bg-terracotta-soft text-terracotta border border-terracotta/30 font-mono text-[11px] font-bold px-3 py-1 rounded-full mb-2">
+                        GAME OVER
+                    </span>
+                    <h2 id="gameOverTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-espresso">
+                        NABRAK DINDING!
+                    </h2>
+                    <p id="gameOverReason" class="text-xs text-taupe mt-1.5 mb-5 max-w-xs">
+                        Skor akhir kamu tercatat.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-3 w-full max-w-xs mb-6">
+                        <div class="studio-inset p-3">
+                            <div class="font-mono text-[10px] font-bold text-taupe">SKOR AKHIR</div>
+                            <div id="finalScoreText" class="font-mono text-2xl font-bold text-espresso mt-0.5">0</div>
+                        </div>
+                        <div class="bg-ochre-soft border border-ochre/30 rounded-xl p-3">
+                            <div class="font-mono text-[10px] font-bold text-taupe">MAX COMBO</div>
+                            <div id="finalComboText" class="font-mono text-2xl font-bold text-espresso mt-0.5">1x</div>
+                        </div>
+                    </div>
+
+                    <button type="button" id="restartBtn"
+                        class="tactile-btn bg-terracotta text-ivory border-terracotta px-8 py-3 text-sm sm:text-base tracking-wide">
+                        ↻ MAIN LAGI
+                    </button>
+                </div>
+            </div>
+
+            <!-- Subtle Stage Footer -->
+            <div class="flex items-center justify-between font-mono text-[10px] font-bold text-taupe px-1">
+                <span>WASD / PANAH / SWIPE ARENA</span>
+                <span>SPASI: PAUSE</span>
+            </div>
+        </main>
+
+        <!-- RIGHT COLUMN: TELEMETRY & CONTROL SIDEBAR -->
+        <aside class="flex flex-col gap-4 justify-between">
+
+            <!-- 1. BRAND & AUDIO HEADER -->
+            <header class="studio-card p-4 flex items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span
+                            class="bg-espresso text-ivory font-mono font-bold text-[10px] px-2 py-0.5 rounded-md tracking-wider">ARCADE</span>
+                        <span class="font-mono text-[10px] font-bold text-taupe">STUDIO ED.</span>
+                    </div>
+                    <h1 class="text-xl font-extrabold tracking-tight text-espresso mt-1 leading-none">
+                        SOLARA <span class="text-sage">// SNEK</span>
+                    </h1>
+                </div>
+
+                <button type="button" id="audioToggleBtn"
+                    class="tactile-btn bg-ochre-soft text-espresso w-10 h-10 text-base rounded-xl shrink-0"
+                    title="Suara On / Mute" aria-label="Toggle Suara">
+                    🔊
+                </button>
+            </header>
+
+            <!-- 2. TELEMETRY PANEL (SCORE, HIGH SCORE, COMBO) -->
+            <section class="studio-card p-4 flex flex-col gap-3">
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Live Score -->
+                    <div class="bg-sage-soft/75 border border-sage/20 rounded-xl p-3 flex flex-col justify-between">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-taupe">SKOR</span>
+                        <span id="scoreDisplay"
+                            class="font-mono text-2xl font-bold text-espresso leading-none mt-1.5">0000</span>
+                    </div>
+
+                    <!-- High Score -->
+                    <div
+                        class="bg-terracotta-soft/75 border border-terracotta/20 rounded-xl p-3 flex flex-col justify-between">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-taupe">REKOR</span>
+                        <span id="highScoreDisplay"
+                            class="font-mono text-2xl font-bold text-espresso leading-none mt-1.5">0000</span>
+                    </div>
+                </div>
+
+                <!-- Combo Multiplier + Decay Bar -->
+                <div id="comboCard"
+                    class="rounded-xl border border-[#e2d5bd] p-3.5 flex flex-col justify-between transition-colors"
+                    style="background-color: #faecd6;">
+                    <div class="flex items-center justify-between">
+                        <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-taupe">COMBO
+                            MULTIPLIER</span>
+                        <span id="comboDisplay" class="font-mono text-xl font-bold text-espresso leading-none">1x</span>
+                    </div>
+                    <!-- Combo Timer Bar -->
+                    <div class="w-full h-2 bg-ivory/90 border border-[#d6ccb9] rounded-full mt-2.5 overflow-hidden">
+                        <div id="comboBarFill" class="h-full bg-espresso w-0 rounded-full transition-all duration-75">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CONFIGURATION & CONTROLS DOCK -->
+            <footer class="studio-card p-4 flex flex-col gap-4 flex-1 justify-between">
+                <div class="flex flex-col gap-3.5">
+                    <!-- Arena Mode Segmented Switch -->
+                    <div>
+                        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">MODE
+                            DINDING</div>
+                        <div class="grid grid-cols-2 gap-1.5 p-1 studio-inset rounded-xl" title="Mode Dinding Arena">
+                            <button type="button" id="modeClashBtn"
+                                class="py-1.5 rounded-lg font-mono text-[11px] font-bold bg-espresso text-ivory cursor-pointer transition-colors">
+                                CLASH
+                            </button>
+                            <button type="button" id="modeWrapBtn"
+                                class="py-1.5 rounded-lg font-mono text-[11px] font-bold bg-transparent text-taupe cursor-pointer transition-colors">
+                                WRAP
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Speed Selector 2x2 Grid -->
+                    <div>
+                        <div class="font-mono text-[10px] font-bold uppercase tracking-wider text-taupe mb-1.5">
+                            KECEPATAN</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-speed="125"
+                                class="speed-btn tactile-btn bg-linen py-2 font-mono text-[11px]">CHILL</button>
+                            <button type="button" data-speed="95"
+                                class="speed-btn tactile-btn bg-linen py-2 font-mono text-[11px] active">NORMAL</button>
+                            <button type="button" data-speed="70"
+                                class="speed-btn tactile-btn bg-linen py-2 font-mono text-[11px]">TURBO</button>
+                            <button type="button" data-speed="48"
+                                class="speed-btn tactile-btn bg-linen py-2 font-mono text-[11px]">INSANE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons & Mobile D-Pad -->
+                <div class="flex flex-col gap-3 pt-2 border-t border-[#e4dccd]">
+                    <div class="flex items-center gap-2">
+                        <button type="button" id="pauseBtn"
+                            class="tactile-btn bg-ochre-soft text-espresso flex-1 py-2.5 font-mono text-xs"
+                            title="Pause (Spasi)">
+                            ⏸ PAUSE / RESUME
+                        </button>
+                        <button type="button" id="toggleDpadBtn"
+                            class="tactile-btn bg-slate-soft text-espresso px-3 py-2.5 font-mono text-xs md:hidden"
+                            title="Tampilkan/Sembunyikan D-Pad">
+                            🕹️
+                        </button>
+                    </div>
+
+                    <!-- Compact Mobile D-Pad -->
+                    <div id="mobileDpad" class="grid grid-cols-3 gap-1.5 w-44 mx-auto pt-1 md:hidden">
+                        <div></div>
+                        <button type="button" id="dpadUp" class="tactile-btn bg-sage-soft h-11 text-base"
+                            aria-label="Atas">▲</button>
+                        <div></div>
+                        <button type="button" id="dpadLeft" class="tactile-btn bg-sage-soft h-11 text-base"
+                            aria-label="Kiri">◀</button>
+                        <button type="button" id="dpadDown" class="tactile-btn bg-sage-soft h-11 text-base"
+                            aria-label="Bawah">▼</button>
+                        <button type="button" id="dpadRight" class="tactile-btn bg-sage-soft h-11 text-base"
+                            aria-label="Kanan">▶</button>
+                    </div>
+                </div>
+            </footer>
+
+        </aside>
+
+    </div>
+
+    <script>
+            (() => {
+                // =========================================================================
+                // KONFIGURASI & STATE GAME
+                // =========================================================================
+                const $ = id => document.getElementById(id);
+                const canvas = $("gameCanvas");
+                const ctx = canvas.getContext("2d");
+
+                const GRID = 20; // 20x20 tiles pada canvas 440x440 (22px per tile)
+                const TILE = canvas.width / GRID;
+
+                const SKINS = {
+                    mint: { head: "#3b6647", body: "#62946f", stripe: "#231f1b" },
+                    coral: { head: "#b04830", body: "#d97258", stripe: "#231f1b" },
+                    gold: { head: "#b8741a", body: "#dfa144", stripe: "#231f1b" }
+                };
+
+                let selectedSkin = "mint";
+                let gameMode = "CLASH"; // "CLASH" (Walls) atau "WRAP" (Portal Edges)
+                let baseSpeed = 95;
+                let audioMuted = false;
+
+                let snake = [];
+                let direction = { x: 1, y: 0 };
+                let inputQueue = []; // Mencegah tabrakan 180 derajat saat menekan 2 tombol cepat
+
+                // Item Makanan & Power-Up
+                let berry = { x: 14, y: 10 };
+                let sunfruit = null; // { x, y, ttl, maxTtl } — Ochre diamond +50 pts
+                let chillHerb = null; // { x, y, ttl, maxTtl } — Slate star: slow + trim 2 tail
+
+                // Sistem Skor & Combo Fever
+                let score = 0;
+                let highScore = parseInt(localStorage.getItem("solara_snek_brutal_hi") || "0", 10);
+                let combo = 1;
+                let maxComboReached = 1;
+                let comboTimer = 0;
+                const COMBO_MAX_TIME = 4200; // 4.2 detik untuk menjaga combo
+
+                // Status Efek Chill Herb
+                let chillActiveMs = 0;
+
+                // Efek Visual Canvas (Partikel & Teks Melayang)
+                let particles = [];
+                let floatingTexts = [];
+
+                // Loop Timing
+                let isRunning = false;
+                let isPaused = false;
+                let lastFrameTime = 0;
+                let moveAccumulator = 0;
+                let animFrameId = null;
+
+                // =========================================================================
+                // WEB AUDIO API — CHIPTUNE RETRO SFX
+                // =========================================================================
+                let audioCtx = null;
+
+                function ensureAudio() {
+                    if (audioMuted) return null;
+                    if (!audioCtx) {
+                        const AC = window.AudioContext || window.webkitAudioContext;
+                        if (AC) audioCtx = new AC();
+                    }
+                    if (audioCtx && audioCtx.state === "suspended") {
+                        audioCtx.resume().catch(() => { });
+                    }
+                    return audioCtx;
+                }
+
+                function playTone(type, comboLevel = 1) {
+                    const ac = ensureAudio();
+                    if (!ac) return;
+                    const now = ac.currentTime;
+
+                    try {
+                        if (type === "eat") {
+                            const osc = ac.createOscillator();
+                            const gain = ac.createGain();
+                            osc.type = "square";
+                            const baseFreq = 330 + (comboLevel - 1) * 75;
+                            osc.frequency.setValueAtTime(baseFreq, now);
+                            osc.frequency.setValueAtTime(baseFreq * 1.25, now + 0.045);
+
+                            gain.gain.setValueAtTime(0.11, now);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+                            osc.connect(gain);
+                            gain.connect(ac.destination);
+                            osc.start(now);
+                            osc.stop(now + 0.12);
+                        } else if (type === "golden") {
+                            const notes = [523.25, 659.25, 783.99, 1046.50];
+                            notes.forEach((freq, idx) => {
+                                const osc = ac.createOscillator();
+                                const gain = ac.createGain();
+                                osc.type = "triangle";
+                                osc.frequency.setValueAtTime(freq, now + idx * 0.045);
+                                gain.gain.setValueAtTime(0.14, now + idx * 0.045);
+                                gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.14);
+                                osc.connect(gain);
+                                gain.connect(ac.destination);
+                                osc.start(now + idx * 0.045);
+                                osc.stop(now + idx * 0.045 + 0.14);
+                            });
+                        } else if (type === "chill") {
+                            const osc = ac.createOscillator();
+                            const gain = ac.createGain();
+                            osc.type = "sine";
+                            osc.frequency.setValueAtTime(660, now);
+                            osc.frequency.exponentialRampToValueAtTime(330, now + 0.22);
+                            gain.gain.setValueAtTime(0.14, now);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                            osc.connect(gain);
+                            gain.connect(ac.destination);
+                            osc.start(now);
+                            osc.stop(now + 0.22);
+                        } else if (type === "gameover") {
+                            const osc = ac.createOscillator();
+                            const gain = ac.createGain();
+                            osc.type = "sawtooth";
+                            osc.frequency.setValueAtTime(190, now);
+                            osc.frequency.linearRampToValueAtTime(55, now + 0.38);
+                            gain.gain.setValueAtTime(0.16, now);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+                            osc.connect(gain);
+                            gain.connect(ac.destination);
+                            osc.start(now);
+                            osc.stop(now + 0.38);
+                        } else if (type === "click") {
+                            const osc = ac.createOscillator();
+                            const gain = ac.createGain();
+                            osc.type = "square";
+                            osc.frequency.setValueAtTime(440, now);
+                            gain.gain.setValueAtTime(0.06, now);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+                            osc.connect(gain);
+                            gain.connect(ac.destination);
+                            osc.start(now);
+                            osc.stop(now + 0.035);
+                        }
+                    } catch (e) { }
+                }
+
+                // =========================================================================
+                // SPAWN ITEM & EFEK PARTIKEL
+                // =========================================================================
+                function isCellOccupied(x, y) {
+                    if (snake.some(s => s.x === x && s.y === y)) return true;
+                    if (berry && berry.x === x && berry.y === y) return true;
+                    if (sunfruit && sunfruit.x === x && sunfruit.y === y) return true;
+                    if (chillHerb && chillHerb.x === x && chillHerb.y === y) return true;
+                    return false;
+                }
+
+                function getRandomFreeCell() {
+                    for (let tries = 0; tries < 200; tries++) {
+                        const x = Math.floor(Math.random() * GRID);
+                        const y = Math.floor(Math.random() * GRID);
+                        if (!isCellOccupied(x, y)) return { x, y };
+                    }
+                    return { x: 0, y: 0 };
+                }
+
+                function spawnBerry() {
+                    berry = getRandomFreeCell();
+                }
+
+                function maybeSpawnSpecialItems() {
+                    if (!sunfruit && Math.random() < 0.32) {
+                        const pos = getRandomFreeCell();
+                        sunfruit = { x: pos.x, y: pos.y, ttl: 6500, maxTtl: 6500 };
+                    }
+                    if (!chillHerb && snake.length >= 10 && Math.random() < 0.28) {
+                        const pos = getRandomFreeCell();
+                        chillHerb = { x: pos.x, y: pos.y, ttl: 7000, maxTtl: 7000 };
+                    }
+                }
+
+                function spawnBurst(gridX, gridY, color, count = 10) {
+                    const cx = gridX * TILE + TILE / 2;
+                    const cy = gridY * TILE + TILE / 2;
+                    for (let i = 0; i < count; i++) {
+                        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                        const speed = 60 + Math.random() * 110;
+                        particles.push({
+                            x: cx,
+                            y: cy,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            size: 4 + Math.random() * 4,
+                            color,
+                            life: 0.45 + Math.random() * 0.2
+                        });
+                    }
+                }
+
+                function spawnFloatingText(gridX, gridY, text, bgColor = "#faecd6") {
+                    floatingTexts.push({
+                        x: gridX * TILE + TILE / 2,
+                        y: gridY * TILE,
+                        text,
+                        bgColor,
+                        life: 0.85
+                    });
+                }
+
+                // =========================================================================
+                // UPDATE HUD & UI
+                // =========================================================================
+                function updateHUD() {
+                    $("scoreDisplay").textContent = String(score).padStart(4, "0");
+                    $("highScoreDisplay").textContent = String(highScore).padStart(4, "0");
+                    $("comboDisplay").textContent = `${combo}x`;
+
+                    const pct = Math.max(0, Math.min(100, (comboTimer / COMBO_MAX_TIME) * 100));
+                    $("comboBarFill").style.width = pct + "%";
+
+                    const isFever = combo >= 5;
+                    $("feverTag").classList.toggle("hidden", !isFever);
+                    $("arenaShell").classList.toggle("fever-active", isFever && isRunning && !isPaused);
+                    $("comboCard").style.backgroundColor = isFever ? "#f7e2dc" : "#faecd6";
+
+                    $("chillStatus").classList.toggle("hidden", chillActiveMs <= 0);
+                }
+
+                // =========================================================================
+                // LOGIKA GAME UTAMA
+                // =========================================================================
+                function resetGameState() {
+                    snake = [
+                        { x: 9, y: 10 },
+                        { x: 8, y: 10 },
+                        { x: 7, y: 10 }
+                    ];
+                    direction = { x: 1, y: 0 };
+                    inputQueue = [];
+                    score = 0;
+                    combo = 1;
+                    maxComboReached = 1;
+                    comboTimer = 0;
+                    chillActiveMs = 0;
+                    sunfruit = null;
+                    chillHerb = null;
+                    particles = [];
+                    floatingTexts = [];
+                    spawnBerry();
+                    updateHUD();
+                }
+
+                function startGame() {
+                    playTone("click");
+                    resetGameState();
+                    $("startOverlay").classList.add("hidden");
+                    $("pauseOverlay").classList.add("hidden");
+                    $("gameOverOverlay").classList.add("hidden");
+                    $("arenaShell").classList.remove("shake-arena");
+
+                    isRunning = true;
+                    isPaused = false;
+                    lastFrameTime = performance.now();
+                    moveAccumulator = 0;
+
+                    if (animFrameId) cancelAnimationFrame(animFrameId);
+                    animFrameId = requestAnimationFrame(gameFrame);
+                }
+
+                function togglePause() {
+                    if (!isRunning) return;
+                    playTone("click");
+                    isPaused = !isPaused;
+                    $("pauseOverlay").classList.toggle("hidden", !isPaused);
+                    if (!isPaused) {
+                        lastFrameTime = performance.now();
+                        animFrameId = requestAnimationFrame(gameFrame);
+                    }
+                }
+
+                function triggerGameOver(title, reason) {
+                    isRunning = false;
+                    playTone("gameover");
+                    $("arenaShell").classList.add("shake-arena");
+                    $("arenaShell").classList.remove("fever-active");
+
+                    if (score > highScore) {
+                        highScore = score;
+                        localStorage.setItem("solara_snek_brutal_hi", String(highScore));
+                    }
+                    updateHUD();
+
+                    $("gameOverTitle").textContent = title;
+                    $("gameOverReason").textContent = reason;
+                    $("finalScoreText").textContent = score;
+                    $("finalComboText").textContent = `${maxComboReached}x`;
+                    $("gameOverOverlay").classList.remove("hidden");
+                }
+
+                function stepSnake() {
+                    if (inputQueue.length > 0) {
+                        direction = inputQueue.shift();
+                    }
+
+                    let nextX = snake[0].x + direction.x;
+                    let nextY = snake[0].y + direction.y;
+
+                    if (gameMode === "WRAP") {
+                        if (nextX < 0) nextX = GRID - 1;
+                        if (nextX >= GRID) nextX = 0;
+                        if (nextY < 0) nextY = GRID - 1;
+                        if (nextY >= GRID) nextY = 0;
+                    } else {
+                        if (nextX < 0 || nextX >= GRID || nextY < 0 || nextY >= GRID) {
+                            triggerGameOver("NABRAK DINDING!", "Coba mode WRAP jika ingin tembus batas arena.");
+                            return;
+                        }
+                    }
+
+                    if (snake.some(seg => seg.x === nextX && seg.y === nextY)) {
+                        triggerGameOver("GIGIT EKOR SENDIRI!", "Hati-hati saat tubuh ular semakin panjang.");
+                        return;
+                    }
+
+                    const newHead = { x: nextX, y: nextY };
+                    snake.unshift(newHead);
+
+                    let ateSomething = false;
+
+                    // 1. Cek makan Forest Berry
+                    if (newHead.x === berry.x && newHead.y === berry.y) {
+                        ateSomething = true;
+                        if (comboTimer > 0) {
+                            combo = Math.min(5, combo + 1);
+                        } else {
+                            combo = 1;
+                        }
+                        maxComboReached = Math.max(maxComboReached, combo);
+                        comboTimer = COMBO_MAX_TIME;
+
+                        const pts = 10 * combo;
+                        score += pts;
+                        playTone("eat", combo);
+                        spawnBurst(berry.x, berry.y, "#c85a3f", 10);
+                        spawnFloatingText(berry.x, berry.y, `+${pts}${combo > 1 ? ` (${combo}x)` : ""}`, combo >= 5 ? "#dce8de" : "#faf7f2");
+                        spawnBerry();
+                        maybeSpawnSpecialItems();
+                    }
+
+                    // 2. Cek makan Golden Sunfruit
+                    if (sunfruit && newHead.x === sunfruit.x && newHead.y === sunfruit.y) {
+                        ateSomething = true;
+                        combo = Math.min(5, combo + 1);
+                        maxComboReached = Math.max(maxComboReached, combo);
+                        comboTimer = COMBO_MAX_TIME;
+
+                        const pts = 50 * combo;
+                        score += pts;
+                        playTone("golden");
+                        spawnBurst(sunfruit.x, sunfruit.y, "#d48c28", 16);
+                        spawnFloatingText(sunfruit.x, sunfruit.y, `SUN +${pts}!`, "#faecd6");
+                        sunfruit = null;
+                    }
+
+                    // 3. Cek makan Chill Herb (Slow 5 detik & potong 2 ekor)
+                    if (chillHerb && newHead.x === chillHerb.x && newHead.y === chillHerb.y) {
+                        ateSomething = true;
+                        chillActiveMs = 5000;
+                        score += 25;
+                        playTone("chill");
+                        spawnBurst(chillHerb.x, chillHerb.y, "#5e6f8c", 14);
+                        spawnFloatingText(chillHerb.x, chillHerb.y, "CHILL -2 TAIL!", "#e2e7f0");
+                        chillHerb = null;
+                        while (snake.length > 3 && snake.length > 4) {
+                            snake.pop();
+                            if (snake.length <= 4) break;
+                        }
+                    }
+
+                    if (!ateSomething) {
+                        snake.pop();
+                    }
+
+                    if (score > highScore) {
+                        highScore = score;
+                        localStorage.setItem("solara_snek_brutal_hi", String(highScore));
+                    }
+
+                    updateHUD();
+                }
+
+                // =========================================================================
+                // RENDERING CANVAS TACTILE MATTE
+                // =========================================================================
+                function drawRoundedRect(x, y, w, h, r) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + r, y);
+                    ctx.lineTo(x + w - r, y);
+                    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+                    ctx.lineTo(x + w, y + h - r);
+                    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+                    ctx.lineTo(x + r, y + h);
+                    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+                    ctx.lineTo(x, y + r);
+                    ctx.quadraticCurveTo(x, y, x + r, y);
+                    ctx.closePath();
+                }
+
+                function renderArena() {
+                    // Warm matte linen checkerboard
+                    for (let row = 0; row < GRID; row++) {
+                        for (let col = 0; col < GRID; col++) {
+                            ctx.fillStyle = (row + col) % 2 === 0 ? "#f4efe6" : "#ece5d8";
+                            ctx.fillRect(col * TILE, row * TILE, TILE, TILE);
+                        }
+                    }
+
+                    // Indikator tepi arena (garis putus-putus lembut untuk WRAP)
+                    if (gameMode === "WRAP") {
+                        ctx.save();
+                        ctx.strokeStyle = "#9b8e7b";
+                        ctx.lineWidth = 2.5;
+                        ctx.setLineDash([7, 6]);
+                        ctx.strokeRect(2, 2, canvas.width - 4, canvas.height - 4);
+                        ctx.restore();
+                    }
+
+                    // 1. Gambar Forest Berry (Terracotta matte circle)
+                    if (berry) {
+                        const bx = berry.x * TILE + TILE / 2;
+                        const by = berry.y * TILE + TILE / 2;
+                        const r = TILE * 0.36;
+
+                        // Soft ground shadow
+                        ctx.fillStyle = "rgba(35, 31, 27, 0.14)";
+                        ctx.beginPath();
+                        ctx.arc(bx, by + 2, r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#c85a3f";
+                        ctx.beginPath();
+                        ctx.arc(bx, by, r, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        // Subtle matte highlight
+                        ctx.fillStyle = "rgba(250, 247, 242, 0.35)";
+                        ctx.beginPath();
+                        ctx.arc(bx - r * 0.28, by - r * 0.28, r * 0.26, 0, Math.PI * 2);
+                        ctx.fill();
+
+                        ctx.fillStyle = "#4d7c5b";
+                        ctx.beginPath();
+                        ctx.ellipse(bx + 2, by - r - 1, 3.5, 2, -0.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    if (sunfruit) {
+                        const sx = sunfruit.x * TILE + TILE / 2;
+                        const sy = sunfruit.y * TILE + TILE / 2;
+                        const pulse = 1 + Math.sin(performance.now() / 130) * 0.1;
+                        const d = TILE * 0.4 * pulse;
+
+                        ctx.save();
+                        ctx.translate(sx, sy);
+
+                        ctx.fillStyle = "rgba(35, 31, 27, 0.14)";
+                        ctx.beginPath();
+                        ctx.moveTo(0, -d + 2);
+                        ctx.lineTo(d, 2);
+                        ctx.lineTo(0, d + 2);
+                        ctx.lineTo(-d, 2);
+                        ctx.closePath();
+                        ctx.fill();
+
+                        ctx.fillStyle = "#d48c28";
+                        ctx.strokeStyle = "#8a5712";
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -d);
+                        ctx.lineTo(d, 0);
+                        ctx.lineTo(0, d);
+                        ctx.lineTo(-d, 0);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    if (chillHerb) {
+                        const cx = chillHerb.x * TILE + TILE / 2;
+                        const cy = chillHerb.y * TILE + TILE / 2;
+                        const outerR = TILE * 0.4;
+                        const innerR = TILE * 0.19;
+
+                        ctx.save();
+                        ctx.translate(cx, cy);
+                        ctx.rotate(performance.now() / 550);
+                        ctx.fillStyle = "#5e6f8c";
+                        ctx.strokeStyle = "#3c485e";
+                        ctx.lineWidth = 1.5;
+                        ctx.beginPath();
+                        for (let i = 0; i < 8; i++) {
+                            const rad = i % 2 === 0 ? outerR : innerR;
+                            const ang = (Math.PI * i) / 4;
+                            if (i === 0) ctx.moveTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                            else ctx.lineTo(Math.cos(ang) * rad, Math.sin(ang) * rad);
+                        }
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+
+                    const palette = SKINS[selectedSkin] || SKINS.mint;
+                    for (let i = snake.length - 1; i >= 0; i--) {
+                        const seg = snake[i];
+                        const px = seg.x * TILE + 2;
+                        const py = seg.y * TILE + 2;
+                        const sz = TILE - 4;
+                        const radius = i === 0 ? 6 : 5;
+
+                        ctx.fillStyle = "rgba(35, 31, 27, 0.14)";
+                        drawRoundedRect(px, py + 1.5, sz, sz, radius);
+                        ctx.fill();
+
+                        ctx.fillStyle = i === 0 ? palette.head : palette.body;
+                        drawRoundedRect(px, py, sz, sz, radius);
+                        ctx.fill();
+
+                        ctx.strokeStyle = "rgba(35, 31, 27, 0.22)";
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+
+                        if (i === 0) {
+                            ctx.fillStyle = "#faf7f2";
+                            let eye1 = { x: px + 4, y: py + 4 };
+                            let eye2 = { x: px + sz - 9, y: py + 4 };
+
+                            if (direction.x === 1) {
+                                eye1 = { x: px + sz - 8, y: py + 4 };
+                                eye2 = { x: px + sz - 8, y: py + sz - 9 };
+                            } else if (direction.x === -1) {
+                                eye1 = { x: px + 3, y: py + 4 };
+                                eye2 = { x: px + 3, y: py + sz - 9 };
+                            } else if (direction.y === 1) {
+                                eye1 = { x: px + 4, y: py + sz - 8 };
+                                eye2 = { x: px + sz - 9, y: py + sz - 8 };
+                            }
+
+                            ctx.beginPath();
+                            ctx.arc(eye1.x + 2.5, eye1.y + 2.5, 2.6, 0, Math.PI * 2);
+                            ctx.arc(eye2.x + 2.5, eye2.y + 2.5, 2.6, 0, Math.PI * 2);
+                            ctx.fill();
+
+                            ctx.fillStyle = "#231f1b";
+                            ctx.beginPath();
+                            ctx.arc(eye1.x + 2.6, eye1.y + 2.6, 1.3, 0, Math.PI * 2);
+                            ctx.arc(eye2.x + 2.6, eye2.y + 2.6, 1.3, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                    }
+
+                    particles.forEach(p => {
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size / 2, 0, Math.PI * 2);
+                        ctx.fill();
+                    });
+
+                    floatingTexts.forEach(ft => {
+                        ctx.font = '700 11px "JetBrains Mono", monospace';
+                        const textW = ctx.measureText(ft.text).width + 12;
+                        ctx.fillStyle = ft.bgColor;
+                        ctx.strokeStyle = "rgba(35, 31, 27, 0.25)";
+                        ctx.lineWidth = 1;
+                        drawRoundedRect(ft.x - textW / 2, ft.y - 12, textW, 18, 6);
+                        ctx.fill();
+                        ctx.stroke();
+
+                        ctx.fillStyle = "#231f1b";
+                        ctx.textAlign = "center";
+                        ctx.fillText(ft.text, ft.x, ft.y + 1);
+                    });
+                }
+
+
+                function gameFrame(now) {
+                    if (!isRunning) return;
+                    if (isPaused) return;
+
+                    const dt = Math.min(100, now - lastFrameTime);
+                    lastFrameTime = now;
+
+                    if (comboTimer > 0) {
+                        comboTimer -= dt;
+                        if (comboTimer <= 0) {
+                            comboTimer = 0;
+                            combo = 1;
+                        }
+                    }
+
+                    if (chillActiveMs > 0) {
+                        chillActiveMs = Math.max(0, chillActiveMs - dt);
+                    }
+
+                    if (sunfruit) {
+                        sunfruit.ttl -= dt;
+                        if (sunfruit.ttl <= 0) sunfruit = null;
+                    }
+                    if (chillHerb) {
+                        chillHerb.ttl -= dt;
+                        if (chillHerb.ttl <= 0) chillHerb = null;
+                    }
+
+                    const dtSec = dt / 1000;
+                    particles.forEach(p => {
+                        p.x += p.vx * dtSec;
+                        p.y += p.vy * dtSec;
+                        p.life -= dtSec;
+                    });
+                    particles = particles.filter(p => p.life > 0);
+
+                    floatingTexts.forEach(ft => {
+                        ft.y -= 32 * dtSec;
+                        ft.life -= dtSec;
+                    });
+                    floatingTexts = floatingTexts.filter(ft => ft.life > 0);
+
+                    const effectiveInterval = chillActiveMs > 0 ? baseSpeed * 1.45 : baseSpeed;
+                    moveAccumulator += dt;
+
+                    while (moveAccumulator >= effectiveInterval) {
+                        moveAccumulator -= effectiveInterval;
+                        stepSnake();
+                        if (!isRunning) break;
+                    }
+
+                    updateHUD();
+                    renderArena();
+
+                    if (isRunning && !isPaused) {
+                        animFrameId = requestAnimationFrame(gameFrame);
+                    }
+                }
+
+
+                function queueDirection(nx, ny) {
+                    const lastPlanned = inputQueue.length > 0 ? inputQueue[inputQueue.length - 1] : direction;
+                    if ((nx === -lastPlanned.x && ny === -lastPlanned.y) || (nx === lastPlanned.x && ny === lastPlanned.y)) {
+                        return;
+                    }
+                    if (inputQueue.length < 2) {
+                        inputQueue.push({ x: nx, y: ny });
+                    }
+                }
+
+                window.addEventListener("keydown", e => {
+                    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " "].includes(e.key)) {
+                        e.preventDefault();
+                    }
+                    const k = e.key.toLowerCase();
+                    if (k === "arrowup" || k === "w") queueDirection(0, -1);
+                    else if (k === "arrowdown" || k === "s") queueDirection(0, 1);
+                    else if (k === "arrowleft" || k === "a") queueDirection(-1, 0);
+                    else if (k === "arrowright" || k === "d") queueDirection(1, 0);
+                    else if (e.key === " ") {
+                        if (!isRunning) startGame();
+                        else togglePause();
+                    }
+                });
+
+                let touchStartX = 0;
+                let touchStartY = 0;
+                canvas.addEventListener("touchstart", e => {
+                    if (e.touches.length > 0) {
+                        touchStartX = e.touches[0].clientX;
+                        touchStartY = e.touches[0].clientY;
+                    }
+                }, { passive: true });
+
+                canvas.addEventListener("touchend", e => {
+                    if (!e.changedTouches.length) return;
+                    const dx = e.changedTouches[0].clientX - touchStartX;
+                    const dy = e.changedTouches[0].clientY - touchStartY;
+                    if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
+
+                    if (Math.abs(dx) > Math.abs(dy)) {
+                        queueDirection(dx > 0 ? 1 : -1, 0);
+                    } else {
+                        queueDirection(0, dy > 0 ? 1 : -1);
+                    }
+                }, { passive: true });
+
+                $("dpadUp").onclick = () => queueDirection(0, -1);
+                $("dpadDown").onclick = () => queueDirection(0, 1);
+                $("dpadLeft").onclick = () => queueDirection(-1, 0);
+                $("dpadRight").onclick = () => queueDirection(1, 0);
+
+                $("toggleDpadBtn").onclick = () => {
+                    playTone("click");
+                    $("mobileDpad").classList.toggle("hidden");
+                };
+
+
+                $("modeClashBtn").onclick = () => {
+                    gameMode = "CLASH";
+                    $("modeClashBtn").className = "py-1.5 rounded-lg font-mono text-[11px] font-bold bg-espresso text-ivory cursor-pointer transition-colors";
+                    $("modeWrapBtn").className = "py-1.5 rounded-lg font-mono text-[11px] font-bold bg-transparent text-taupe cursor-pointer transition-colors";
+                    playTone("click");
+                    if (!isRunning) renderArena();
+                };
+
+                $("modeWrapBtn").onclick = () => {
+                    gameMode = "WRAP";
+                    $("modeWrapBtn").className = "py-1.5 rounded-lg font-mono text-[11px] font-bold bg-espresso text-ivory cursor-pointer transition-colors";
+                    $("modeClashBtn").className = "py-1.5 rounded-lg font-mono text-[11px] font-bold bg-transparent text-taupe cursor-pointer transition-colors";
+                    playTone("click");
+                    if (!isRunning) renderArena();
+                };
+
+                $("audioToggleBtn").onclick = () => {
+                    audioMuted = !audioMuted;
+                    $("audioToggleBtn").textContent = audioMuted ? "🔇" : "🔊";
+                    $("audioToggleBtn").classList.toggle("bg-terracotta-soft", audioMuted);
+                    $("audioToggleBtn").classList.toggle("bg-ochre-soft", !audioMuted);
+                    if (!audioMuted) playTone("click");
+                };
+
+                document.querySelectorAll(".skin-btn").forEach(btn => {
+                    btn.onclick = () => {
+                        selectedSkin = btn.dataset.skin;
+                        document.querySelectorAll(".skin-btn").forEach(b => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        playTone("click");
+                        renderArena();
+                    };
+                });
+
+                document.querySelectorAll(".speed-btn").forEach(btn => {
+                    btn.onclick = () => {
+                        baseSpeed = parseInt(btn.dataset.speed, 10);
+                        document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+                        btn.classList.add("active");
+                        playTone("click");
+                    };
+                });
+
+                $("startBtn").onclick = startGame;
+                $("restartBtn").onclick = startGame;
+                $("resumeBtn").onclick = togglePause;
+                $("pauseBtn").onclick = togglePause;
+
+                window.onload = () => {
+                    resetGameState();
+                    renderArena();
+                };
+            })();
+    </script>
+</body>
+
+</html>

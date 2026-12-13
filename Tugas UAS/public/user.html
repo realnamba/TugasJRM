@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda · Arsip Sejarah Indonesia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="mark">ASI</span>
+      <div>
+        <p class="eyebrow">Arsip Sejarah</p>
+        <strong>Indonesia</strong>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="nama-pengguna"></span>
+      <button id="tombol-keluar" type="button" class="button-quiet">Keluar</button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="page-intro">
+      <h1>Bacaan Sejarah</h1>
+      <p>Pilih era atau cari judul untuk membuka catatan yang ingin dibaca.</p>
+    </section>
+    <section id="alat-cari" class="toolbar">
+      <label class="search-field" for="kata-kunci">
+        <span>Cari judul</span>
+        <input id="kata-kunci" type="search" placeholder="Misalnya Majapahit">
+      </label>
+      <label class="search-field" for="filter-era">
+        <span>Era</span>
+        <select id="filter-era">
+          <option value="">Semua era</option>
+          <option>Kerajaan Nusantara</option>
+          <option>Masa Kolonial</option>
+          <option>Kemerdekaan</option>
+          <option>Reformasi</option>
+        </select>
+      </label>
+    </section>
+    <p id="status-kosong" class="empty-note" hidden>Tidak ada artikel yang sesuai.</p>
+    <section id="daftar-artikel" class="card-grid"></section>
+    <article id="detail-artikel" class="reading" hidden>
+      <button id="tombol-kembali" type="button" class="button-quiet">Kembali ke daftar</button>
+      <p id="detail-era" class="era-tag"></p>
+      <h1 id="detail-judul"></h1>
+      <p id="detail-tahun" class="meta"></p>
+      <div id="detail-konten" class="reading-body"></div>
+    </article>
+  </main>
+  <script src="/js/user.js"></script>
+</body>
+</html>

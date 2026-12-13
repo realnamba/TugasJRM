@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin · Arsip Sejarah Indonesia</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="mark">ASI</span>
+      <div>
+        <p class="eyebrow">Ruang Admin</p>
+        <strong>Arsip Sejarah</strong>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="nama-pengguna"></span>
+      <button id="tombol-keluar" type="button" class="button-quiet">Keluar</button>
+    </div>
+  </header>
+  <main class="page">
+    <section class="page-intro">
+      <h1 id="judul-formulir">Tambah Artikel</h1>
+      <p>Kelola catatan sejarah yang tampil di laman pengunjung.</p>
+    </section>
+    <form id="form-artikel" class="editor-card">
+      <div class="form-grid">
+        <label for="judul">Judul
+          <input id="judul" name="judul" type="text" required maxlength="180">
+        </label>
+        <label for="era">Era
+          <select id="era" name="era" required>
+            <option value="">Pilih era</option>
+            <option>Kerajaan Nusantara</option>
+            <option>Masa Kolonial</option>
+            <option>Kemerdekaan</option>
+            <option>Reformasi</option>
+          </select>
+        </label>
+        <label for="tahun">Tahun
+          <input id="tahun" name="tahun" type="text" required maxlength="40">
+        </label>
+        <label class="span-all" for="ringkasan">Ringkasan
+          <textarea id="ringkasan" name="ringkasan" rows="3" required maxlength="400"></textarea>
+        </label>
+        <label class="span-all" for="konten">Isi artikel
+          <textarea id="konten" name="konten" rows="8" required maxlength="8000"></textarea>
+        </label>
+        <label class="span-all" for="gambar">Tautan gambar eksternal
+          <input id="gambar" name="gambar" type="text" inputmode="url" maxlength="2000" placeholder="Kosongkan jika ingin mengunggah gambar">
+        </label>
+        <label class="span-all" for="berkas-gambar">Atau unggah gambar
+          <input id="berkas-gambar" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" id="tombol-simpan" class="button-primary">Simpan artikel</button>
+        <button type="button" id="tombol-batal" class="button-quiet" hidden>Batalkan ubahan</button>
+      </div>
+      <p id="pesan" class="form-message" role="status"></p>
+    </form>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Judul</th>
+            <th>Era</th>
+            <th>Tahun</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="isi-tabel"></tbody>
+      </table>
+    </div>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

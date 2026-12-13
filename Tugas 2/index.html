@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Seru Interaktif</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #F4F1EA;
+            background-image: radial-gradient(#DDD7C8 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .font-display {
+            font-family: 'Fraunces', serif;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #EDE9DF;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #C4BDB0;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A69E8E;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-4 md:p-8 text-[#1F2421]">
+
+    <div
+        class="bg-white border border-[#E4DFD3] w-full max-w-4xl rounded-3xl shadow-[0_20px_50px_rgba(31,36,33,0.07)] overflow-hidden">
+
+        <!-- Header Bar -->
+        <header class="flex justify-between items-center px-6 md:px-10 py-5 bg-[#FAF8F4] border-b border-[#E8E3D9]">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-[#2D5A4C] text-white flex items-center justify-center shadow-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="font-display text-xl md:text-2xl font-bold text-[#1F2421] tracking-tight leading-none">
+                        KUIS INTERAKTIF
+                    </h1>
+                    <p class="text-xs text-[#6B706C] mt-0.5">Uji Wawasan &amp; Pengetahuan</p>
+                </div>
+            </div>
+
+            <div id="score-board"
+                class="text-sm font-semibold bg-[#F2EFE7] border border-[#DDD6C7] text-[#2D5A4C] px-4 py-2 rounded-xl hidden">
+                Skor: <span id="score" class="font-bold">0</span>
+            </div>
+        </header>
+
+        <main class="p-6 md:p-10">
+            <!-- Pemilihan Kesulitan -->
+            <div id="start-screen" class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center py-2">
+                <div class="md:col-span-6 text-left">
+                    <span
+                        class="inline-block text-xs font-semibold uppercase tracking-widest text-[#2D5A4C] bg-[#E8F1ED] px-3 py-1 rounded-full mb-4">
+                        10 Pertanyaan Interaktif
+                    </span>
+                    <h2 class="font-display text-3xl md:text-4xl font-bold text-[#1F2421] mb-3 leading-tight">
+                        Selamat Datang!
+                    </h2>
+                    <p class="text-[#5C625E] mb-8 leading-relaxed">
+                        Uji pengetahuanmu. Pilih tingkat kesulitan untuk memulai:
+                    </p>
+
+                    <div
+                        class="bg-[#FAF8F4] border border-[#E5E0D5] px-5 py-4 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <span class="block text-xs font-semibold text-[#6B706C] uppercase tracking-wider">
+                                Skor Tertinggi Anda
+                            </span>
+                            <span class="text-xs text-[#8A8F8B]">Tersimpan di perangkat ini</span>
+                        </div>
+                        <span id="high-score-display" class="font-display text-3xl font-bold text-[#2D5A4C]">0</span>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 flex flex-col gap-3.5">
+                    <button onclick="fetchQuestions('easy')"
+                        class="group w-full text-left bg-[#FAF8F4] hover:bg-[#EDF4F0] border border-[#E2DDD2] hover:border-[#2D5A4C] p-4 rounded-2xl transition-all duration-200 flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block font-bold text-lg text-[#1F2421] group-hover:text-[#2D5A4C]">Mudah</span>
+                            <span class="text-xs text-[#6B706C]">Pertanyaan dasar untuk pemanasan</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#4A7C6A]"></span>
+                    </button>
+
+                    <button onclick="fetchQuestions('medium')"
+                        class="group w-full text-left bg-[#FAF8F4] hover:bg-[#F9F3E6] border border-[#E2DDD2] hover:border-[#A67428] p-4 rounded-2xl transition-all duration-200 flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span
+                                class="block font-bold text-lg text-[#1F2421] group-hover:text-[#8F611D]">Sedang</span>
+                            <span class="text-xs text-[#6B706C]">Tantangan pengetahuan umum menengah</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#C48B3B]"></span>
+                    </button>
+
+                    <button onclick="fetchQuestions('hard')"
+                        class="group w-full text-left bg-[#FAF8F4] hover:bg-[#F9ECEA] border border-[#E2DDD2] hover:border-[#A84A3A] p-4 rounded-2xl transition-all duration-200 flex items-center justify-between cursor-pointer">
+                        <div>
+                            <span class="block font-bold text-lg text-[#1F2421] group-hover:text-[#963E30]">Sulit</span>
+                            <span class="text-xs text-[#6B706C]">Soal mendalam untuk penguji sejati</span>
+                        </div>
+                        <span class="w-3 h-3 rounded-full bg-[#B85443]"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tampilan Loading -->
+            <div id="loading-screen" class="text-center py-16 hidden">
+                <div
+                    class="inline-block animate-spin rounded-full h-11 w-11 border-4 border-[#2D5A4C] border-t-transparent">
+                </div>
+                <p class="mt-4 text-[#5C625E] font-medium">Sedang menyiapkan soal...</p>
+            </div>
+
+            <!-- Kotak Pertanyaan -->
+            <div id="quiz-screen" class="hidden">
+                <div class="w-full bg-[#EAE5DA] rounded-full h-2 mb-6 overflow-hidden">
+                    <div id="progress-bar" class="bg-[#2D5A4C] h-2 rounded-full transition-all duration-300"
+                        style="width: 0%"></div>
+                </div>
+
+                <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+                    <span id="question-category"
+                        class="text-xs font-semibold uppercase tracking-wider bg-[#F2EFE7] border border-[#E2DDD2] text-[#4A504C] px-3 py-1.5 rounded-lg">
+                        Kategori
+                    </span>
+                    <div
+                        class="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-wider text-[#5C625E]">
+                        <span id="timer-display"
+                            class="text-[#9E4737] text-sm bg-[#F9ECEA] border border-[#EBD2CD] px-3 py-1 rounded-lg font-bold">
+                            ⏱️ 15s
+                        </span>
+                        <span class="bg-[#FAF8F4] border border-[#E5E0D5] px-3 py-1.5 rounded-lg">
+                            Soal <span id="current-question-num" class="text-[#1F2421] font-bold">1</span>/10
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-[#FAF8F4] border border-[#E8E3D9] rounded-2xl p-6 mb-6">
+                    <h2 id="question-text" class="text-lg md:text-xl font-semibold text-[#1F2421] leading-relaxed">
+                        Pertanyaan akan muncul di sini...
+                    </h2>
+                </div>
+
+                <!-- Pilihan Jawaban -->
+                <div id="answer-buttons" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    <!-- Tombol jawaban digenerate otomatis -->
+                </div>
+            </div>
+
+            <!-- Tampilan Akhir -->
+            <div id="result-screen" class="hidden text-center py-6 max-w-md mx-auto">
+                <span
+                    class="inline-block text-xs font-semibold uppercase tracking-widest text-[#2D5A4C] bg-[#E8F1ED] px-3 py-1 rounded-full mb-3">
+                    Ringkasan Hasil
+                </span>
+                <h2 class="font-display text-3xl font-bold text-[#1F2421] mb-2">Quiz Selesai!</h2>
+                <p class="text-[#5C625E] mb-6">Berikut adalah hasil pencapaian Anda.</p>
+
+                <div class="bg-[#FAF8F4] border border-[#E5E0D5] p-7 rounded-2xl mb-6">
+                    <p class="text-xs font-semibold text-[#6B706C] uppercase tracking-wider">Skor Akhir Anda</p>
+                    <p id="final-score" class="font-display text-5xl font-bold text-[#2D5A4C] mt-2 mb-2">0</p>
+                    <p id="final-correct" class="text-sm text-[#5C625E]">Menjawab benar 0 dari 10 soal</p>
+                </div>
+
+                <button onclick="resetToMenu()"
+                    class="w-full bg-[#2D5A4C] hover:bg-[#23473C] text-white font-semibold py-4 px-6 rounded-2xl transition-colors duration-200 shadow-sm cursor-pointer">
+                    Kembali ke Menu Utama
+                </button>
+            </div>
+        </main>
+
+    </div>
+
+    <script>
+        const startScreen = document.getElementById('start-screen');
+        const loadingScreen = document.getElementById('loading-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const scoreBoard = document.getElementById('score-board');
+
+        const questionText = document.getElementById('question-text');
+        const answerButtons = document.getElementById('answer-buttons');
+        const currentQuestionNum = document.getElementById('current-question-num');
+        const scoreDisplay = document.getElementById('score');
+        const finalScore = document.getElementById('final-score');
+        const finalCorrect = document.getElementById('final-correct');
+        const questionCategory = document.getElementById('question-category');
+        const progressBar = document.getElementById('progress-bar');
+        const timerDisplay = document.getElementById('timer-display');
+        const highScoreDisplay = document.getElementById('high-score-display');
+
+        let questions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let correctAnswersCount = 0;
+        let isAnswered = false;
+        let timerInterval;
+        let timeLeft = 15;
+
+        let highScore = localStorage.getItem('quizHighScore') || 0;
+        highScoreDisplay.textContent = highScore;
+
+        const questionBank = {
+            easy: [
+                {
+                    category: "Geografi Indonesia",
+                    question: "Apa nama ibu kota Provinsi Jawa Barat?",
+                    correct_answer: "Bandung",
+                    incorrect_answers: ["Semarang", "Surabaya", "Serang"]
+                },
+                {
+                    category: "Sains Dasar",
+                    question: "Gas apa yang paling dibutuhkan manusia untuk bernapas?",
+                    correct_answer: "Oksigen",
+                    incorrect_answers: ["Karbon dioksida", "Nitrogen", "Hidrogen"]
+                },
+                {
+                    category: "Pengetahuan Umum",
+                    question: "Berapa jumlah provinsi di Pulau Jawa saat ini?",
+                    correct_answer: "6 provinsi",
+                    incorrect_answers: ["4 provinsi", "5 provinsi", "7 provinsi"]
+                },
+                {
+                    category: "Matematika Dasar",
+                    question: "Berapakah hasil dari 15 × 4?",
+                    correct_answer: "60",
+                    incorrect_answers: ["45", "55", "75"]
+                },
+                {
+                    category: "Budaya Nusantara",
+                    question: "Alat musik tradisional angklung berasal dari daerah mana?",
+                    correct_answer: "Jawa Barat",
+                    incorrect_answers: ["Jawa Tengah", "Bali", "Sumatera Barat"]
+                },
+                {
+                    category: "Astronomi",
+                    question: "Planet manakah yang paling dekat dengan Matahari?",
+                    correct_answer: "Merkurius",
+                    incorrect_answers: ["Venus", "Mars", "Bumi"]
+                },
+                {
+                    category: "Bahasa Indonesia",
+                    question: "Apa sinonim dari kata 'rajin'?",
+                    correct_answer: "Giat",
+                    incorrect_answers: ["Malas", "Lalai", "Lambat"]
+                },
+                {
+                    category: "Flora & Fauna",
+                    question: "Hewan manakah yang merupakan mamalia dan hidup di laut?",
+                    correct_answer: "Lumba-lumba",
+                    incorrect_answers: ["Ikan hiu", "Ubur-ubur", "Kuda laut"]
+                },
+                {
+                    category: "Sejarah Indonesia",
+                    question: "Pada tanggal berapakah Proklamasi Kemerdekaan Indonesia dibacakan?",
+                    correct_answer: "17 Agustus 1945",
+                    incorrect_answers: ["28 Oktober 1928", "1 Juni 1945", "10 November 1945"]
+                },
+                {
+                    category: "Teknologi",
+                    question: "Perangkat keras komputer yang berfungsi sebagai penunjuk kursor di layar adalah?",
+                    correct_answer: "Tetikus (Mouse)",
+                    incorrect_answers: ["Papan ketik", "Monitor", "Pencetak (Printer)"]
+                }
+            ],
+            medium: [
+                {
+                    category: "Geografi Dunia",
+                    question: "Sungai terpanjang di dunia yang melintasi kawasan Afrika Timur hingga Mesir adalah?",
+                    correct_answer: "Sungai Nil",
+                    incorrect_answers: ["Sungai Amazon", "Sungai Yangtze", "Sungai Mississippi"]
+                },
+                {
+                    category: "Sains & Fisika",
+                    question: "Satuan internasional (SI) untuk mengukur gaya adalah?",
+                    correct_answer: "Newton",
+                    incorrect_answers: ["Joule", "Watt", "Pascal"]
+                },
+                {
+                    category: "Sejarah Nusantara",
+                    question: "Kerajaan bercorak Hindu tertua di Indonesia yang terletak di Kalimantan Timur adalah?",
+                    correct_answer: "Kerajaan Kutai",
+                    incorrect_answers: ["Kerajaan Tarumanegara", "Kerajaan Sriwijaya", "Kerajaan Majapahit"]
+                },
+                {
+                    category: "Biologi",
+                    question: "Bagian sel tumbuhan yang berperan dalam proses fotosintesis karena mengandung klorofil adalah?",
+                    correct_answer: "Kloroplas",
+                    incorrect_answers: ["Mitokondria", "Ribosom", "Vakuola"]
+                },
+                {
+                    category: "Kimia",
+                    question: "Apa lambang kimia untuk unsur emas?",
+                    correct_answer: "Au",
+                    incorrect_answers: ["Ag", "Fe", "Cu"]
+                },
+                {
+                    category: "Astronomi",
+                    question: "Planet manakah di Tata Surya yang memiliki cincin paling mencolok dan tersusun dari es serta batuan?",
+                    correct_answer: "Saturnus",
+                    incorrect_answers: ["Jupiter", "Uranus", "Neptunus"]
+                },
+                {
+                    category: "Sastra Indonesia",
+                    question: "Siapakah pengarang novel terkenal 'Laskar Pelangi'?",
+                    correct_answer: "Andrea Hirata",
+                    incorrect_answers: ["Tere Liye", "Pramoedya Ananta Toer", "Ahmad Fuadi"]
+                },
+                {
+                    category: "Geografi Indonesia",
+                    question: "Danau vulkanik terbesar di Indonesia yang berada di Sumatera Utara adalah?",
+                    correct_answer: "Danau Toba",
+                    incorrect_answers: ["Danau Singkarak", "Danau Maninjau", "Danau Poso"]
+                },
+                {
+                    category: "Ekonomi",
+                    question: "Kondisi kenaikan harga barang dan jasa secara umum dan terus-menerus dalam jangka waktu tertentu disebut?",
+                    correct_answer: "Inflasi",
+                    incorrect_answers: ["Deflasi", "Resesi", "Devaluasi"]
+                },
+                {
+                    category: "Teknologi Informasi",
+                    question: "Protokol standar yang digunakan untuk mengamankan pertukaran data di web dengan enkripsi adalah?",
+                    correct_answer: "HTTPS",
+                    incorrect_answers: ["FTP", "SMTP", "DHCP"]
+                }
+            ],
+            hard: [
+                {
+                    category: "Sejarah Dunia",
+                    question: "Perjanjian yang mengakhiri Perang Dunia I secara resmi pada tahun 1919 adalah?",
+                    correct_answer: "Perjanjian Versailles",
+                    incorrect_answers: ["Perjanjian Tordesillas", "Perjanjian Westphalia", "Perjanjian Potsdam"]
+                },
+                {
+                    category: "Fisika Modern",
+                    question: "Siapakah ilmuwan yang merumuskan teori relativitas umum?",
+                    correct_answer: "Albert Einstein",
+                    incorrect_answers: ["Niels Bohr", "Max Planck", "Werner Heisenberg"]
+                },
+                {
+                    category: "Biologi Molekuler",
+                    question: "Basa nitrogen mana yang hanya ditemukan pada RNA dan tidak terdapat pada DNA?",
+                    correct_answer: "Urasil",
+                    incorrect_answers: ["Timin", "Adenin", "Guanin"]
+                },
+                {
+                    category: "Sejarah Indonesia",
+                    question: "Siapakah tokoh yang mengetik naskah asli Proklamasi Kemerdekaan Indonesia?",
+                    correct_answer: "Sayuti Melik",
+                    incorrect_answers: ["Achmad Soebardjo", "Sukarni", "B.M. Diah"]
+                },
+                {
+                    category: "Geografi",
+                    question: "Selat manakah yang memisahkan Pulau Sumatera dan Pulau Kalimantan?",
+                    correct_answer: "Selat Karimata",
+                    incorrect_answers: ["Selat Sunda", "Selat Makassar", "Selat Malaka"]
+                },
+                {
+                    category: "Kimia",
+                    question: "Berapakah nomor atom dari unsur karbon dalam tabel periodik?",
+                    correct_answer: "6",
+                    incorrect_answers: ["8", "12", "14"]
+                },
+                {
+                    category: "Astronomi",
+                    question: "Titik terjauh orbit sebuah planet dari Matahari disebut?",
+                    correct_answer: "Aphelion",
+                    incorrect_answers: ["Perihelion", "Apogee", "Perigee"]
+                },
+                {
+                    category: "Seni & Arsitektur",
+                    question: "Candi Borobudur dibangun pada masa pemerintahan dinasti mana?",
+                    correct_answer: "Dinasti Syailendra",
+                    incorrect_answers: ["Dinasti Sanjaya", "Dinasti Isyana", "Dinasti Rajasa"]
+                },
+                {
+                    category: "Matematika",
+                    question: "Berapakah nilai dari logaritma basis 10 untuk angka 1000?",
+                    correct_answer: "3",
+                    incorrect_answers: ["2", "4", "10"]
+                },
+                {
+                    category: "Ilmu Bumi",
+                    question: "Lapisan atmosfer Bumi yang menjadi tempat terjadinya fenomena cuaca seperti hujan dan awan adalah?",
+                    correct_answer: "Troposfer",
+                    incorrect_answers: ["Stratosfer", "Mesosfer", "Termosfer"]
+                }
+            ]
+        };
+
+        async function fetchQuestions(difficulty) {
+            startScreen.classList.add('hidden');
+            loadingScreen.classList.remove('hidden');
+
+            currentQuestionIndex = 0;
+            score = 0;
+            correctAnswersCount = 0;
+            scoreDisplay.textContent = score;
+
+            setTimeout(() => {
+                const selectedPool = questionBank[difficulty] || [];
+                if (selectedPool.length > 0) {
+                    questions = [...selectedPool].sort(() => Math.random() - 0.5).slice(0, 10);
+                    loadingScreen.classList.add('hidden');
+                    quizScreen.classList.remove('hidden');
+                    scoreBoard.classList.remove('hidden');
+                    showQuestion();
+                } else {
+                    alert('Gagal memuat soal. Coba tingkat kesulitan lain.');
+                    resetToMenu();
+                }
+            }, 350);
+        }
+
+        function startTimer() {
+            timeLeft = 15;
+            timerDisplay.textContent = `⏱️ ${timeLeft}s`;
+            timerDisplay.classList.remove('text-red-600', 'animate-pulse');
+
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = `⏱️ ${timeLeft}s`;
+
+                if (timeLeft <= 5) {
+                    timerDisplay.classList.add('text-red-600', 'animate-pulse');
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeOut();
+                }
+            }, 1000);
+        }
+
+        function handleTimeOut() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            Array.from(answerButtons.children).forEach(button => {
+                if (button.dataset.correct === "true") {
+                    button.classList.remove('bg-[#FAF8F4]', 'border-[#E2DDD2]', 'hover:bg-[#F1EDE4]', 'hover:border-[#2D5A4C]', 'text-[#2B302C]');
+                    button.classList.add('bg-[#E8F3EE]', 'border-[#2D5A4C]', 'text-[#1D3F34]');
+                }
+                button.disabled = true;
+                button.classList.remove('cursor-pointer');
+            });
+
+            setTimeout(nextQuestion, 1500);
+        }
+
+        function showQuestion() {
+            isAnswered = false;
+            resetState();
+            startTimer();
+
+            const progressPercent = ((currentQuestionIndex) / 10) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+
+            let currentQuestion = questions[currentQuestionIndex];
+            currentQuestionNum.textContent = currentQuestionIndex + 1;
+            questionCategory.textContent = decodeHTML(currentQuestion.category);
+            questionText.innerHTML = decodeHTML(currentQuestion.question);
+
+            let answers = [...currentQuestion.incorrect_answers, currentQuestion.correct_answer];
+            answers.sort(() => Math.random() - 0.5);
+
+            answers.forEach(answer => {
+                const button = document.createElement('button');
+                button.innerHTML = decodeHTML(answer);
+
+                button.classList.add(
+                    'w-full', 'text-left', 'p-4', 'rounded-2xl', 'border', 'border-[#E2DDD2]',
+                    'hover:border-[#2D5A4C]', 'hover:bg-[#F1EDE4]', 'font-medium',
+                    'transition-all', 'duration-200', 'cursor-pointer', 'bg-[#FAF8F4]', 'text-[#2B302C]'
+                );
+
+                if (answer === currentQuestion.correct_answer) {
+                    button.dataset.correct = "true";
+                }
+
+                button.addEventListener('click', selectAnswer);
+                answerButtons.appendChild(button);
+            });
+        }
+
+        function resetState() {
+            while (answerButtons.firstChild) {
+                answerButtons.removeChild(answerButtons.firstChild);
+            }
+        }
+
+        function selectAnswer(e) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const selectedButton = e.target;
+            const correct = selectedButton.dataset.correct === "true";
+
+            if (correct) {
+                score += (10 + timeLeft);
+                correctAnswersCount++;
+                scoreDisplay.textContent = score;
+                selectedButton.classList.remove('bg-[#FAF8F4]', 'border-[#E2DDD2]', 'hover:border-[#2D5A4C]', 'hover:bg-[#F1EDE4]', 'text-[#2B302C]');
+                selectedButton.classList.add('bg-[#E8F3EE]', 'border-[#2D5A4C]', 'text-[#1D3F34]');
+            } else {
+                selectedButton.classList.remove('bg-[#FAF8F4]', 'border-[#E2DDD2]', 'hover:border-[#2D5A4C]', 'hover:bg-[#F1EDE4]', 'text-[#2B302C]');
+                selectedButton.classList.add('bg-[#FBECE9]', 'border-[#B84A39]', 'text-[#7D2E22]');
+            }
+
+            Array.from(answerButtons.children).forEach(button => {
+                if (button.dataset.correct === "true") {
+                    button.classList.remove('bg-[#FAF8F4]', 'border-[#E2DDD2]', 'hover:border-[#2D5A4C]', 'hover:bg-[#F1EDE4]', 'text-[#2B302C]');
+                    button.classList.add('bg-[#E8F3EE]', 'border-[#2D5A4C]', 'text-[#1D3F34]');
+                }
+                button.disabled = true;
+                button.classList.remove('cursor-pointer');
+            });
+
+            setTimeout(nextQuestion, 1500);
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            if (currentQuestionIndex < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            quizScreen.classList.add('hidden');
+            scoreBoard.classList.add('hidden');
+            resultScreen.classList.remove('hidden');
+
+            finalScore.textContent = score;
+            finalCorrect.textContent = `Menjawab benar ${correctAnswersCount} dari ${questions.length} soal`;
+
+            if (score > highScore) {
+                highScore = score;
+                localStorage.setItem('quizHighScore', highScore);
+                highScoreDisplay.textContent = highScore;
+            }
+        }
+
+        function resetToMenu() {
+            resultScreen.classList.add('hidden');
+            loadingScreen.classList.add('hidden');
+            quizScreen.classList.add('hidden');
+            scoreBoard.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        }
+
+        function decodeHTML(html) {
+            const txt = document.createElement('textarea');
+            txt.innerHTML = html;
+            txt.value = txt.value.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+            return txt.value;
+        }
+    </script>
+</body>
+
+</html>

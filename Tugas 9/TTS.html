@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Khatulistiwa 25×25 — Teka-Teki Geografi Dunia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #f4f1ea;
+            --surface: #ffffff;
+            --surface-2: #ece7dc;
+            --surface-3: #e3ddd0;
+            --fg: #1d242b;
+            --mut: #5e6873;
+            --border: #d6cfc2;
+            --border-strong: #b9b0a0;
+            --shadow-sm: 0 1px 3px rgba(29, 36, 43, 0.06);
+            --shadow-md: 0 6px 20px rgba(29, 36, 43, 0.08);
+
+            --accent: #b85035;
+            --accent-hover: #9f432b;
+            --accent-fg: #ffffff;
+            --accent-soft: #f6e4de;
+
+            --teal: #1f5f78;
+            --teal-soft: #e1eef3;
+            --sand: #f4ead3;
+            --sage: #2b674c;
+            --sage-soft: #dff0e6;
+            --rose: #a83232;
+            --rose-soft: #f7e1e1;
+
+            --cell-bg: #ffffff;
+            --cell-blk: #232a31;
+            --cell-ln: #cfd6dc;
+            --hl: #f3e7ca;
+            --sel: #1f5f78;
+            --sel-fg: #ffffff;
+            --bad: #962222;
+            --bad-bg: #f8d4d4;
+            --ok: #1b573b;
+            --ok-bg: #cdebd9;
+
+            --r-lg: 14px;
+            --r-md: 10px;
+            --r-sm: 7px;
+            --s: 28px;
+            color-scheme: light;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #121619;
+                --surface: #1a2025;
+                --surface-2: #222a30;
+                --surface-3: #2a343b;
+                --fg: #ebe8e1;
+                --mut: #95a0aa;
+                --border: #2c363e;
+                --border-strong: #3e4b56;
+                --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+                --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+
+                --accent: #cc6b50;
+                --accent-hover: #da7b60;
+                --accent-fg: #121619;
+                --accent-soft: #35231e;
+
+                --teal: #4f94af;
+                --teal-soft: #1c313b;
+                --sand: #2f2a1f;
+                --sage: #58a682;
+                --sage-soft: #1b3328;
+                --rose: #d46a6a;
+                --rose-soft: #381f21;
+
+                --cell-bg: #20272d;
+                --cell-blk: #0c0f12;
+                --cell-ln: #35414b;
+                --hl: #2d353c;
+                --sel: #347792;
+                --sel-fg: #ffffff;
+                --bad: #f2b8b8;
+                --bad-bg: #5c2222;
+                --ok: #b8e6cc;
+                --ok-bg: #1e4b35;
+                color-scheme: dark;
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #121619;
+            --surface: #1a2025;
+            --surface-2: #222a30;
+            --surface-3: #2a343b;
+            --fg: #ebe8e1;
+            --mut: #95a0aa;
+            --border: #2c363e;
+            --border-strong: #3e4b56;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.28);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.36);
+
+            --accent: #cc6b50;
+            --accent-hover: #da7b60;
+            --accent-fg: #121619;
+            --accent-soft: #35231e;
+
+            --teal: #4f94af;
+            --teal-soft: #1c313b;
+            --sand: #2f2a1f;
+            --sage: #58a682;
+            --sage-soft: #1b3328;
+            --rose: #d46a6a;
+            --rose-soft: #381f21;
+
+            --cell-bg: #20272d;
+            --cell-blk: #0c0f12;
+            --cell-ln: #35414b;
+            --hl: #2d353c;
+            --sel: #347792;
+            --sel-fg: #ffffff;
+            --bad: #f2b8b8;
+            --bad-bg: #5c2222;
+            --ok: #b8e6cc;
+            --ok-bg: #1e4b35;
+            color-scheme: dark;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: env(safe-area-inset-top, 0px);
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+            line-height: 1.45;
+            padding: 16px;
+            padding-top: calc(16px + env(safe-area-inset-top, 0px));
+            padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+
+        .app {
+            max-width: 1520px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .topbar {
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--r-md);
+            background: var(--accent);
+            color: var(--accent-fg);
+            display: grid;
+            place-items: center;
+            font-family: "IBM Plex Mono", monospace;
+            font-weight: 700;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .title-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin: 0;
+            letter-spacing: -0.02em;
+        }
+
+        .badge {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--teal-soft);
+            color: var(--teal);
+            border: 1px solid var(--border);
+        }
+
+        #st {
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--mut);
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .progress-box {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            min-width: 210px;
+            background: var(--surface-2);
+            padding: 8px 12px;
+            border-radius: var(--r-md);
+            border: 1px solid var(--border);
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: var(--surface);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--sage);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .timer-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface-2);
+            color: var(--fg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 5px 10px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.84rem;
+            font-weight: 700;
+        }
+
+        button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--surface);
+            color: var(--fg);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-sm);
+            padding: 8px 12px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+            user-select: none;
+        }
+
+        button:hover {
+            background: var(--surface-2);
+            border-color: var(--mut);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        button.btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--accent-fg);
+        }
+
+        button.btn-primary:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+        }
+
+        button.btn-active {
+            background: var(--teal-soft);
+            border-color: var(--teal);
+            color: var(--teal);
+        }
+
+        button.btn-danger {
+            background: var(--rose-soft);
+            border-color: var(--rose);
+            color: var(--rose);
+        }
+
+        button.btn-danger:hover {
+            filter: brightness(0.97);
+        }
+
+        button.btn-icon {
+            padding: 8px 11px;
+            font-family: "IBM Plex Mono", monospace;
+            font-weight: 700;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr) 350px;
+            gap: 16px;
+            align-items: start;
+        }
+
+        @media (max-width: 1200px) {
+            .workspace {
+                grid-template-columns: 270px minmax(0, 1fr);
+            }
+
+            .clues-card {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .workspace {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .deck-card {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .clue-banner {
+            background: var(--sand);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .clue-banner-main {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .dir-chip {
+            background: var(--teal);
+            color: #ffffff;
+            border: 0;
+            border-radius: 999px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 5px 11px;
+            white-space: nowrap;
+        }
+
+        .dir-chip:hover {
+            background: var(--teal);
+            filter: brightness(1.08);
+        }
+
+        .clue-banner-text {
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: var(--fg);
+            line-height: 1.45;
+            word-wrap: break-word;
+        }
+
+        .clue-banner-meta {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.72rem;
+            font-weight: 500;
+            color: var(--mut);
+        }
+
+        .clue-banner-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .deck-section-title {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--mut);
+            margin-bottom: 8px;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .action-grid .span-2 {
+            grid-column: 1 / -1;
+        }
+
+        .zoom-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 8px 10px;
+        }
+
+        .zoom-row-label {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--mut);
+        }
+
+        .zoom-control {
+            display: inline-flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-sm);
+            overflow: hidden;
+        }
+
+        .zoom-control button {
+            border: 0;
+            border-radius: 0;
+            padding: 5px 10px;
+            background: transparent;
+        }
+
+        .zoom-control button:hover {
+            background: var(--surface-2);
+        }
+
+        .zoom-control span {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 0 8px;
+            border-left: 1px solid var(--border);
+            border-right: 1px solid var(--border);
+        }
+
+        .kbd-hint {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--mut);
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 10px 12px;
+        }
+
+        .kbd-hint span {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .kbd-hint kbd {
+            background: var(--surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 5px;
+            padding: 1px 6px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        .board-card {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #gw {
+            overflow: auto;
+            max-width: 100%;
+            max-height: 76vh;
+            background: var(--cell-blk);
+            border: 2px solid var(--border-strong);
+            border-radius: var(--r-md);
+            padding: 6px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #g {
+            display: grid;
+            width: max-content;
+            background: var(--cell-blk);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .c {
+            width: var(--s);
+            height: var(--s);
+            position: relative;
+            background: var(--cell-blk);
+        }
+
+        .f {
+            background: var(--cell-bg);
+            border: 1px solid var(--cell-ln);
+            cursor: pointer;
+            transition: background-color 0.08s ease;
+        }
+
+        .f:hover {
+            background: var(--surface-2);
+        }
+
+        .f i {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: calc(var(--s) * 0.3);
+            line-height: 1;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--mut);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .f b {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: calc(var(--s) * 0.55);
+            font-weight: 700;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .f.h {
+            background: var(--hl);
+        }
+
+        .f.s {
+            background: var(--sel);
+            color: var(--sel-fg);
+            box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.35);
+        }
+
+        .f.s i {
+            color: var(--sel-fg);
+        }
+
+        .f.s::after {
+            content: attr(data-dir);
+            position: absolute;
+            bottom: 1px;
+            right: 2px;
+            font-size: calc(var(--s) * 0.27);
+            line-height: 1;
+            font-weight: 700;
+            pointer-events: none;
+        }
+
+        .f.x {
+            background: var(--bad-bg);
+        }
+
+        .f.x b {
+            color: var(--bad);
+        }
+
+        .f.ok-cell {
+            background: var(--ok-bg);
+        }
+
+        .f.ok-cell b {
+            color: var(--ok);
+        }
+
+        .clues-card {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .clues-controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .search-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            background: var(--surface-2);
+            color: var(--fg);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 9px 34px 9px 12px;
+            font-family: "Plus Jakarta Sans", sans-serif;
+            font-size: 0.84rem;
+            font-weight: 500;
+            outline: none;
+        }
+
+        .search-wrap input:focus {
+            background: var(--surface);
+            border-color: var(--teal);
+        }
+
+        .search-clear {
+            position: absolute;
+            right: 4px;
+            border: 0;
+            background: transparent;
+            padding: 4px 8px;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .filter-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.78rem;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--mut);
+            user-select: none;
+        }
+
+        .checkbox-label input[type="checkbox"] {
+            appearance: none;
+            width: 17px;
+            height: 17px;
+            border: 1px solid var(--border-strong);
+            border-radius: 5px;
+            background: var(--surface);
+            cursor: pointer;
+            display: grid;
+            place-content: center;
+            margin: 0;
+        }
+
+        .checkbox-label input[type="checkbox"]:checked {
+            background: var(--sage);
+            border-color: var(--sage);
+        }
+
+        .checkbox-label input[type="checkbox"]:checked::before {
+            content: "✓";
+            font-weight: 700;
+            font-size: 12px;
+            color: #ffffff;
+        }
+
+        .clue-tabs {
+            display: flex;
+            gap: 4px;
+            background: var(--surface-2);
+            padding: 3px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border);
+        }
+
+        .clue-tabs button {
+            border: 0;
+            background: transparent;
+            padding: 5px 9px;
+            font-size: 0.74rem;
+            border-radius: 5px;
+            color: var(--mut);
+        }
+
+        .clue-tabs button.active {
+            background: var(--surface);
+            color: var(--fg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        #cl {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        #cl.single-col {
+            grid-template-columns: 1fr;
+        }
+
+        @media (max-width: 1200px) and (min-width: 641px) {
+            #cl {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .clue-col {
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            background: var(--surface-2);
+            overflow: hidden;
+        }
+
+        .clue-col.hidden {
+            display: none;
+        }
+
+        .clue-col-header {
+            padding: 8px 12px;
+            background: var(--surface-3);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .clue-col-header h2 {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin: 0;
+        }
+
+        .clue-col-header span {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--surface);
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+        }
+
+        ol {
+            margin: 0;
+            padding: 6px;
+            list-style: none;
+            font-size: 0.82rem;
+            overflow-y: auto;
+            max-height: 29vh;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        #cl.single-col ol {
+            max-height: 58vh;
+        }
+
+        @media (max-width: 1200px) {
+            ol {
+                max-height: 45vh;
+            }
+        }
+
+        li {
+            padding: 7px 9px;
+            background: var(--surface);
+            border: 1px solid transparent;
+            border-radius: var(--r-sm);
+            cursor: pointer;
+            line-height: 1.38;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+
+        li:hover {
+            border-color: var(--border-strong);
+        }
+
+        li b {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            min-width: 2.1em;
+            color: var(--teal);
+            flex-shrink: 0;
+        }
+
+        li .cl-len {
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--mut);
+            white-space: nowrap;
+        }
+
+        li.on {
+            background: var(--sand);
+            border-color: var(--teal);
+            font-weight: 600;
+        }
+
+        li.d {
+            background: var(--sage-soft);
+            text-decoration: line-through;
+            opacity: 0.78;
+        }
+
+        li.d.hide-solved {
+            display: none;
+        }
+
+        li.search-hidden {
+            display: none;
+        }
+
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 15, 18, 0.55);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--surface);
+            color: var(--fg);
+            border: 1px solid var(--border-strong);
+            border-radius: var(--r-lg);
+            box-shadow: var(--shadow-md);
+            max-width: 440px;
+            width: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .modal h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            font-weight: 800;
+        }
+
+        .modal p {
+            margin: 0;
+            font-size: 0.9rem;
+            line-height: 1.55;
+            color: var(--mut);
+        }
+
+        .modal p strong {
+            color: var(--fg);
+        }
+
+        .modal-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .modal-stats div strong {
+            display: block;
+            font-family: "IBM Plex Mono", monospace;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .modal-stats div span {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--mut);
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 120;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: var(--fg);
+            color: var(--bg);
+            border-radius: var(--r-sm);
+            box-shadow: var(--shadow-md);
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            animation: popIn 0.16s ease;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #k {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            border: 0;
+            padding: 0;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <header class="topbar panel">
+            <div class="brand">
+                <div class="brand-mark">25</div>
+                <div class="title-group">
+                    <div class="title-row">
+                        <h1>Khatulistiwa: Teka-Teki Geografi</h1>
+                        <span class="badge">25×25</span>
+                    </div>
+                    <div id="st">Memuat teka-teki...</div>
+                </div>
+            </div>
+
+            <div class="topbar-right">
+                <div class="progress-box">
+                    <div class="progress-meta">
+                        <span id="prog-words">0 / 0 KATA</span>
+                        <span id="prog-pct">0%</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="prog-fill"></div>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="timer-pill" title="Waktu Bermain">
+                        <span id="timer-txt">00:00</span>
+                        <button id="btn-pause" class="btn-icon"
+                            style="padding:2px 6px;font-size:0.75rem;border:0;background:transparent;"
+                            title="Jeda / Lanjut Timer">❚❚</button>
+                    </div>
+                    <button id="btn-theme" class="btn-icon" title="Ganti Tema Terang / Gelap">TEMA</button>
+                    <button id="btn-help" class="btn-icon" title="Panduan & Pintasan Keyboard">?</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="workspace">
+            <section class="deck-card panel">
+                <div class="clue-banner" id="cur-box">
+                    <div class="clue-banner-main">
+                        <button class="dir-chip" id="btn-dir" title="Klik untuk ubah arah (Mendatar / Menurun)">1
+                            MENDATAR →</button>
+                        <div class="clue-banner-text" id="cur-text">Ketuk kotak pada papan untuk mulai mengisi.</div>
+                        <div class="clue-banner-meta" id="cur-meta"></div>
+                    </div>
+                    <div class="clue-banner-actions">
+                        <button id="btn-clear-word" title="Kosongkan kata aktif">Hapus Kata</button>
+                        <button id="btn-next-word" class="btn-primary"
+                            title="Lompat ke soal berikutnya (Enter)">Berikutnya →</button>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="deck-section-title">Kontrol Papan</div>
+                    <div class="action-grid">
+                        <button id="nb" class="btn-primary span-2">Game Baru</button>
+                        <button id="cb">Periksa</button>
+                        <button id="hb">Bantu 1 Huruf</button>
+                        <button id="btn-reset">Reset</button>
+                        <button id="rb" class="btn-danger">Jawaban</button>
+                    </div>
+                </div>
+
+                <div class="zoom-row">
+                    <span class="zoom-row-label">Ukuran Kotak</span>
+                    <div class="zoom-control" title="Ukuran Kotak Papan">
+                        <button id="zoom-out">−</button>
+                        <span id="zoom-val">28px</span>
+                        <button id="zoom-in">+</button>
+                    </div>
+                </div>
+
+                <div class="kbd-hint">
+                    <span><span>Ubah arah</span><span><kbd>SPASI</kbd> / <kbd>TAB</kbd></span></span>
+                    <span><span>Navigasi</span><span><kbd>←</kbd><kbd>↑</kbd><kbd>→</kbd><kbd>↓</kbd></span></span>
+                    <span><span>Soal berikut</span><kbd>ENTER</kbd></span>
+                    <span><span>Hapus huruf</span><kbd>BACKSPACE</kbd></span>
+                </div>
+            </section>
+
+            <section class="board-card panel">
+                <div id="gw">
+                    <div id="g"></div>
+                </div>
+            </section>
+
+            <aside class="clues-card panel">
+                <div class="clues-controls">
+                    <div class="search-wrap">
+                        <input type="text" id="clue-search" placeholder="Cari nomor atau petunjuk soal...">
+                        <button class="search-clear" id="search-clear" title="Hapus pencarian">✕</button>
+                    </div>
+
+                    <div class="filter-row">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="chk-hide-solved">
+                            Sembunyikan selesai
+                        </label>
+
+                        <div class="clue-tabs" id="clue-tabs">
+                            <button data-tab="all" class="active">Semua</button>
+                            <button data-tab="ac">Mendatar</button>
+                            <button data-tab="dn">Menurun</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="cl">
+                    <div class="clue-col" id="col-ac">
+                        <div class="clue-col-header">
+                            <h2>Mendatar →</h2>
+                            <span id="ac-stat">0/0</span>
+                        </div>
+                        <ol id="ac"></ol>
+                    </div>
+
+                    <div class="clue-col" id="col-dn">
+                        <div class="clue-col-header">
+                            <h2>Menurun ↓</h2>
+                            <span id="dn-stat">0/0</span>
+                        </div>
+                        <ol id="dn"></ol>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <input id="k" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false">
+
+    <div class="modal-backdrop" id="modal-bg">
+        <div class="modal" role="dialog" aria-modal="true">
+            <h3 id="modal-title">Konfirmasi</h3>
+            <div id="modal-content"></div>
+            <div class="modal-actions" id="modal-actions"></div>
+        </div>
+    </div>
+
+    <div class="toast-wrap" id="toasts"></div>
+
+    <script>
+        const B = `EKUATOR|Garis khayal 0° yang membagi bumi menjadi utara dan selatan
+MERIDIAN|Garis bujur yang menghubungkan kutub utara dan selatan
+LINTANG|Garis yang diukur sejajar dengan ekuator
+BUJUR|Garis yang diukur dari Greenwich
+GREENWICH|Kota di Inggris tempat meridian nol
+KOMPAS|Alat penunjuk arah mata angin
+PETA|Gambaran permukaan bumi pada bidang datar
+GLOBE|Model bumi berbentuk bola
+ATLAS|Kumpulan peta dalam satu buku
+BENUA|Daratan luas yang dikelilingi samudra
+ASIA|Benua terluas di dunia
+AFRIKA|Benua tempat Sahara berada
+EROPA|Benua dengan Prancis dan Jerman
+AMERIKA|Benua tempat Andes dan Rocky berada
+AUSTRALIA|Benua sekaligus negara di selatan Indonesia
+ANTARKTIKA|Benua es di kutub selatan
+SAMUDRA|Perairan asin terluas di bumi
+PASIFIK|Samudra terluas di dunia
+ATLANTIK|Samudra yang memisahkan Eropa dan Amerika
+HINDIA|Samudra di selatan benua Asia
+ARKTIK|Samudra di sekitar kutub utara
+AMAZON|Sungai dengan debit air terbesar di dunia
+NIL|Sungai panjang di Afrika yang melewati Mesir
+DANUBE|Sungai Eropa yang melewati banyak ibu kota
+GANGGA|Sungai suci di India
+YANGTZE|Sungai terpanjang di Tiongkok
+MEKONG|Sungai Asia Tenggara yang bermuara di Vietnam
+EVEREST|Puncak tertinggi di dunia
+HIMALAYA|Pegunungan atap dunia
+ANDES|Pegunungan terpanjang di Amerika Selatan
+ALPEN|Pegunungan di Eropa tengah
+SAHARA|Gurun panas terbesar di Afrika
+GOBI|Gurun di Mongolia dan Tiongkok
+KALAHARI|Gurun di Afrika bagian selatan
+TUNDRA|Daerah dingin tanpa pohon di dekat kutub
+SAVANA|Padang rumput luas dengan pohon jarang
+STEPA|Padang rumput luas di Eurasia
+TAIGA|Hutan jarum luas di belahan utara
+IKLIM|Rata-rata kondisi cuaca jangka panjang
+CUACA|Keadaan atmosfer pada waktu tertentu
+MUSON|Angin musiman pembawa hujan di Asia
+TROPIS|Daerah panas di sekitar ekuator
+KUTUB|Daerah paling dingin di bumi
+PENDUDUK|Orang yang tinggal di suatu wilayah
+URBANISASI|Perpindahan penduduk dari desa ke kota
+MIGRASI|Perpindahan penduduk antarwilayah
+DEMOGRAFI|Ilmu tentang kependudukan
+KOTA|Pusat permukiman padat penduduk
+IBUKOTA|Pusat pemerintahan suatu negara
+TOKYO|Ibu kota Jepang
+PARIS|Ibu kota Prancis
+LONDON|Ibu kota Inggris
+BERLIN|Ibu kota Jerman
+ROMA|Ibu kota Italia
+MADRID|Ibu kota Spanyol
+MOSKOW|Ibu kota Rusia
+BEIJING|Ibu kota Tiongkok
+SEOUL|Ibu kota Korea Selatan
+CANBERRA|Ibu kota Australia
+OTTAWA|Ibu kota Kanada
+BRASILIA|Ibu kota Brasil
+KAIRO|Ibu kota Mesir
+NAIROBI|Ibu kota Kenya
+BANGKOK|Ibu kota Thailand
+MANILA|Ibu kota Filipina
+HANOI|Ibu kota Vietnam
+WASHINGTON|Ibu kota Amerika Serikat
+JEPANG|Negeri Matahari Terbit
+INDIA|Negara berpenduduk sangat padat di Asia Selatan
+KANADA|Negara terluas kedua di dunia
+RUSIA|Negara terluas di dunia
+BRASIL|Negara terbesar di Amerika Selatan
+MESIR|Negeri piramida di tepi sungai Nil
+NORWEGIA|Negeri fjord di Eropa utara
+ISLANDIA|Negeri es dan api di Atlantik utara
+SWISS|Negara pegunungan Alpen di Eropa
+GREENLAND|Pulau terbesar di dunia
+MADAGASKAR|Pulau besar di lepas pantai Afrika timur
+NUSANTARA|Sebutan untuk kepulauan Indonesia
+ATOL|Pulau karang berbentuk cincin
+SELAT|Perairan sempit penghubung dua laut
+TELUK|Laut yang menjorok ke daratan
+TANJUNG|Daratan yang menjorok ke laut
+DELTA|Endapan berbentuk kipas di muara sungai
+PULAU|Daratan yang dikelilingi air
+BENDERA|Lambang kain suatu negara`
+            .split("\n")
+            .map(l => l.split("|").map(s => s.trim()))
+            .filter(p => p.length === 2 && /^[A-Z]+$/.test(p[0]));
+
+        const N = 25, SAVE_KEY = "tts_geo_25x25_v1", THEME_KEY = "tts_geo_theme";
+        const $ = id => document.getElementById(id);
+
+        let W = [], L = [], U = [], E = [], Nb = [], act = null, dir = 0, cur = { r: 0, c: 0 }, chk = false;
+        let cellSize = 28, seconds = 0, paused = false, hintsUsed = 0, won = false, modalOpen = false;
+
+        const shuffle = a => {
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.random() * (i + 1) | 0;
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        };
+
+        function toast(msg) {
+            const el = document.createElement("div");
+            el.className = "toast";
+            el.textContent = msg;
+            $("toasts").appendChild(el);
+            setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .2s"; setTimeout(() => el.remove(), 210) }, 2300);
+        }
+
+        function openModal({ title, html, actions }) {
+            modalOpen = true;
+            $("modal-title").textContent = title;
+            $("modal-content").innerHTML = html;
+            const actBox = $("modal-actions");
+            actBox.innerHTML = "";
+            actions.forEach(a => {
+                const b = document.createElement("button");
+                b.textContent = a.label;
+                if (a.cls) b.className = a.cls;
+                b.onclick = () => { closeModal(); if (a.onClick) a.onClick() };
+                actBox.appendChild(b);
+            });
+            $("modal-bg").classList.add("open");
+        }
+
+        function closeModal() {
+            modalOpen = false;
+            $("modal-bg").classList.remove("open");
+        }
+
+        $("modal-bg").addEventListener("click", e => { if (e.target === $("modal-bg")) closeModal() });
+
+        function can(g, w, r, c, d) {
+            const dr = d, dc = 1 - d, n = w.length, er = r + dr * n, ec = c + dc * n;
+            if (r < 0 || c < 0 || er > N || ec > N) return 0;
+            const empty = (a, b) => a < 0 || b < 0 || a >= N || b >= N || !g[a][b];
+            if (!empty(r - dr, c - dc) || !empty(er, ec)) return 0;
+            let x = 0;
+            for (let i = 0; i < n; i++) {
+                const a = r + dr * i, b = c + dc * i, k = g[a][b];
+                if (k) {
+                    if (k.ch !== w[i] || (d ? k.v : k.h)) return 0;
+                    x++;
+                } else if (!empty(a + dc, b + dr) || !empty(a - dc, b - dr)) return 0;
+            }
+            return x;
+        }
+
+        function put(g, w, r, c, d) {
+            for (let i = 0; i < w.length; i++) {
+                const a = r + d * i, b = c + (1 - d) * i;
+                const k = g[a][b] || (g[a][b] = { ch: w[i] });
+                if (d) k.v = 1; else k.h = 1;
+            }
+        }
+
+        function gen() {
+            let best = null;
+            for (let t = 0; t < 15; t++) {
+                const g = Array.from({ length: N }, () => Array(N).fill(null)), ws = [];
+                const pool = shuffle(B.slice());
+                const f = pool.find(p => p[0].length >= 7) || pool[0];
+                const c0 = (N - f[0].length) >> 1;
+                put(g, f[0], 12, c0, 0);
+                ws.push({ w: f[0], cl: f[1], r: 12, c: c0, d: 0 });
+                const used = new Set([f[0]]);
+                for (let p = 0; p < 3; p++)for (const [w, cl] of pool) {
+                    if (used.has(w)) continue;
+                    const cs = [];
+                    for (let r = 0; r < N; r++)for (let c = 0; c < N; c++) {
+                        const k = g[r][c]; if (!k) continue;
+                        for (let i = 0; i < w.length; i++) {
+                            if (w[i] !== k.ch) continue;
+                            if (k.h && !k.v && can(g, w, r - i, c, 1)) cs.push([r - i, c, 1]);
+                            if (k.v && !k.h && can(g, w, r, c - i, 0)) cs.push([r, c - i, 0]);
+                        }
+                    }
+                    if (cs.length) {
+                        const [r, c, d] = cs[Math.random() * cs.length | 0];
+                        put(g, w, r, c, d); ws.push({ w, cl, r, c, d }); used.add(w);
+                    }
+                }
+                if (!best || ws.length > best.length) best = ws;
+            }
+            return best;
+        }
+
+        function saveState() {
+            try {
+                const data = {
+                    W: W.map(({ w, cl, r, c, d, n, cells }) => ({ w, cl, r, c, d, n, cells })),
+                    L, U, Nb, seconds, hintsUsed, chk, won
+                };
+                localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+            } catch (e) { }
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(SAVE_KEY);
+                if (!raw) return false;
+                const data = JSON.parse(raw);
+                if (!data || !Array.isArray(data.W) || !data.W.length) return false;
+                W = data.W; L = data.L; U = data.U; Nb = data.Nb;
+                seconds = data.seconds || 0; hintsUsed = data.hintsUsed || 0;
+                chk = !!data.chk; won = !!data.won;
+                renderDOM(true);
+                return true;
+            } catch (e) { return false }
+        }
+
+        function build(fresh = true) {
+            if (fresh) {
+                W = gen().sort((a, b) => a.r - b.r || a.c - b.c);
+                L = Array.from({ length: N }, () => Array(N).fill(""));
+                U = L.map(r => r.slice());
+                Nb = L.map(r => r.slice());
+                for (const w of W) w.cells = [...w.w].map((ch, i) => {
+                    const r = w.r + w.d * i, c = w.c + (1 - w.d) * i; L[r][c] = ch; return [r, c];
+                });
+                let n = 0;
+                for (const w of W) { if (!Nb[w.r][w.c]) Nb[w.r][w.c] = ++n; w.n = Nb[w.r][w.c] }
+                seconds = 0; hintsUsed = 0; chk = false; won = false; paused = false;
+                $("btn-pause").textContent = "❚❚";
+            }
+            renderDOM(false);
+            saveState();
+        }
+
+        function renderDOM(fromSave) {
+            const g = $("g"); g.innerHTML = "";
+            g.style.gridTemplateColumns = `repeat(${N},var(--s))`;
+            E = [];
+            for (let r = 0; r < N; r++) {
+                E.push([]);
+                for (let c = 0; c < N; c++) {
+                    const d = document.createElement("div"); d.className = "c";
+                    if (L[r][c]) {
+                        d.className = "c f";
+                        d.innerHTML = `<i>${Nb[r][c] || ""}</i><b></b>`;
+                        d.onclick = () => sel(r, c, 1);
+                    }
+                    g.appendChild(d); E[r].push(d);
+                }
+            }
+            for (const [id, dd] of [["ac", 0], ["dn", 1]]) {
+                const ol = $(id); ol.innerHTML = "";
+                for (const w of W.filter(x => x.d === dd)) {
+                    const li = document.createElement("li");
+                    li.innerHTML = `<b>${w.n}.</b><span>${w.cl} <span class="cl-len">[${w.w.length}]</span></span>`;
+                    li.onclick = () => { dir = w.d; sel(w.r, w.c, 0) };
+                    w.li = li; ol.appendChild(li);
+                }
+            }
+            $("cb").classList.toggle("btn-active", chk);
+            dir = W[0].d;
+            sel(W[0].r, W[0].c, 0, 1);
+            applyClueFilters();
+            if (fromSave) toast("Progres sebelumnya dipulihkan");
+        }
+
+        function sel(r, c, toggle, nofocus) {
+            const ws = W.filter(w => w.cells.some(x => x[0] === r && x[1] === c));
+            if (!ws.length) return;
+            if (toggle && cur.r === r && cur.c === c && ws.length > 1) dir = 1 - dir;
+            act = ws.find(w => w.d === dir) || ws[0];
+            dir = act.d; cur = { r, c };
+            draw();
+            if (!nofocus) $("k").focus({ preventScroll: true });
+        }
+
+        function draw() {
+            if (!act) return;
+            let ok = 0, tot = 0, filled = 0;
+            const hl = new Set(act.cells.map(x => x[0] * N + x[1]));
+            for (let r = 0; r < N; r++)for (let c = 0; c < N; c++) {
+                if (!L[r][c]) continue;
+                tot++;
+                const e = E[r][c];
+                const val = U[r][c];
+                if (val) filled++;
+                const isCorrect = val === L[r][c];
+                if (isCorrect) ok++;
+                e.querySelector("b").textContent = val;
+                e.classList.toggle("h", hl.has(r * N + c));
+                const isSel = cur.r === r && cur.c === c;
+                e.classList.toggle("s", isSel);
+                if (isSel) e.setAttribute("data-dir", dir ? "↓" : "→");
+                else e.removeAttribute("data-dir");
+                e.classList.toggle("x", chk && !!val && !isCorrect);
+                e.classList.toggle("ok-cell", chk && isCorrect);
+            }
+
+            let acDone = 0, acTot = 0, dnDone = 0, dnTot = 0;
+            for (const w of W) {
+                const solved = w.cells.every(x => U[x[0]][x[1]] === L[x[0]][x[1]]);
+                if (w.d === 0) { acTot++; if (solved) acDone++ }
+                else { dnTot++; if (solved) dnDone++ }
+                w.li.classList.toggle("on", w === act);
+                w.li.classList.toggle("d", solved);
+            }
+
+            $("ac-stat").textContent = `${acDone}/${acTot}`;
+            $("dn-stat").textContent = `${dnDone}/${dnTot}`;
+
+            const solvedWords = acDone + dnDone;
+            const pct = tot ? Math.round((ok / tot) * 100) : 0;
+            $("prog-words").textContent = `${solvedWords}/${W.length} KATA`;
+            $("prog-pct").textContent = `${pct}%`;
+            $("prog-fill").style.width = `${pct}%`;
+
+            E[cur.r][cur.c].scrollIntoView({ block: "nearest", inline: "nearest" });
+            if (act.li) act.li.scrollIntoView({ block: "nearest" });
+
+            $("btn-dir").textContent = `${act.n} ${act.d ? "MENURUN ↓" : "MENDATAR →"}`;
+            $("cur-text").textContent = act.cl;
+            $("cur-meta").textContent = `Panjang: ${act.w.length} huruf · Klik tombol arah untuk ubah`;
+            $("st").textContent = ok === tot
+                ? "Selesai! Seluruh teka-teki berhasil terisi."
+                : `${W.length} soal · ${filled}/${tot} terisi · ${ok}/${tot} benar`;
+
+            if (ok === tot && !won) {
+                won = true;
+                saveState();
+                showVictory();
+            }
+        }
+
+        function showVictory() {
+            openModal({
+                title: "Teka-Teki Selesai!",
+                html: `
+      <p>Seluruh kata pada <strong>Khatulistiwa 25×25</strong> telah berhasil diselesaikan.</p>
+      <div class="modal-stats">
+        <div><strong>${formatTime(seconds)}</strong><span>Waktu</span></div>
+        <div><strong>${W.length}</strong><span>Total Kata</span></div>
+        <div><strong>${hintsUsed}</strong><span>Bantuan</span></div>
+      </div>
+    `,
+                actions: [
+                    { label: "Tutup" },
+                    { label: "Main Soal Baru", cls: "btn-primary", onClick: () => build(true) }
+                ]
+            });
+        }
+
+        function typ(ch) {
+            if (paused) { paused = false; $("btn-pause").textContent = "❚❚" }
+            U[cur.r][cur.c] = ch;
+            const i = act.cells.findIndex(x => x[0] === cur.r && x[1] === cur.c);
+            if (i < act.cells.length - 1) {
+                const n = act.cells[i + 1];
+                cur = { r: n[0], c: n[1] };
+            }
+            draw();
+            saveState();
+        }
+
+        function mv(dr, dc) {
+            let r = cur.r + dr, c = cur.c + dc;
+            while (r >= 0 && c >= 0 && r < N && c < N) {
+                if (L[r][c]) { dir = dr ? 1 : 0; sel(r, c, 0); return }
+                r += dr; c += dc;
+            }
+        }
+
+        function nextUnsolvedWord() {
+            const idx = W.indexOf(act);
+            for (let step = 1; step <= W.length; step++) {
+                const cand = W[(idx + step) % W.length];
+                const emptyCell = cand.cells.find(([r, c]) => !U[r][c]);
+                if (emptyCell) {
+                    dir = cand.d;
+                    sel(emptyCell[0], emptyCell[1], 0);
+                    return;
+                }
+            }
+            toast("Semua kotak sudah terisi");
+        }
+
+        const k = $("k");
+        k.addEventListener("keydown", e => {
+            if (modalOpen) return;
+            if (e.ctrlKey || e.metaKey || e.altKey) return;
+            const m = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+            if (m) { e.preventDefault(); mv(...m) }
+            else if (e.key === "Backspace") {
+                e.preventDefault();
+                if (U[cur.r][cur.c]) { U[cur.r][cur.c] = ""; draw(); saveState() }
+                else {
+                    const i = act.cells.findIndex(x => x[0] === cur.r && x[1] === cur.c);
+                    if (i > 0) { const n = act.cells[i - 1]; cur = { r: n[0], c: n[1] }; U[cur.r][cur.c] = ""; draw(); saveState() }
+                }
+            }
+            else if (e.key === "Tab" || e.key === " ") { e.preventDefault(); sel(cur.r, cur.c, 1) }
+            else if (e.key === "Enter") { e.preventDefault(); nextUnsolvedWord() }
+            else if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); typ(e.key.toUpperCase()) }
+        });
+
+        k.addEventListener("input", () => {
+            if (modalOpen) { k.value = ""; return }
+            const v = k.value.replace(/[^a-zA-Z]/g, "");
+            k.value = "";
+            if (v) typ(v.slice(-1).toUpperCase());
+        });
+
+        document.addEventListener("keydown", e => {
+            if (e.key === "Escape" && modalOpen) closeModal();
+        });
+
+        $("btn-dir").onclick = () => sel(cur.r, cur.c, 1);
+        $("btn-next-word").onclick = nextUnsolvedWord;
+
+        $("btn-clear-word").onclick = () => {
+            if (!act) return;
+            act.cells.forEach(([r, c]) => U[r][c] = "");
+            cur = { r: act.r, c: act.c };
+            draw();
+            saveState();
+            toast(`Kata ${act.n} ${act.d ? "Menurun" : "Mendatar"} dikosongkan`);
+            $("k").focus({ preventScroll: true });
+        };
+
+        $("nb").onclick = () => {
+            const hasProgress = U.some(row => row.some(ch => ch !== ""));
+            if (!hasProgress || won) { build(true); toast("Papan soal baru dibuat"); return }
+            openModal({
+                title: "Buat Game Baru?",
+                html: "<p>Progres pengisian pada papan saat ini akan diganti dengan susunan soal baru.</p>",
+                actions: [
+                    { label: "Batal" },
+                    { label: "Ya, Buat Baru", cls: "btn-primary", onClick: () => { build(true); toast("Papan soal baru dibuat") } }
+                ]
+            });
+        };
+
+        $("cb").onclick = () => {
+            chk = !chk;
+            $("cb").classList.toggle("btn-active", chk);
+            draw();
+            saveState();
+            if (chk) {
+                let wrong = 0;
+                for (let r = 0; r < N; r++)for (let c = 0; c < N; c++)if (L[r][c] && U[r][c] && U[r][c] !== L[r][c]) wrong++;
+                toast(wrong ? `Mode periksa: ${wrong} huruf salah` : `Mode periksa: semua terisi benar`);
+            } else {
+                toast("Mode periksa dimatikan");
+            }
+        };
+
+        $("hb").onclick = () => {
+            if (!L[cur.r][cur.c]) return;
+            if (U[cur.r][cur.c] === L[cur.r][cur.c]) {
+                toast("Kotak ini sudah benar");
+                return;
+            }
+            U[cur.r][cur.c] = L[cur.r][cur.c];
+            hintsUsed++;
+            draw();
+            saveState();
+            toast(`Bantuan huruf "${L[cur.r][cur.c]}" ditambahkan`);
+            $("k").focus({ preventScroll: true });
+        };
+
+        $("btn-reset").onclick = () => {
+            openModal({
+                title: "Reset Semua Jawaban?",
+                html: "<p>Seluruh huruf yang sudah diketik di papan akan dihapus.</p>",
+                actions: [
+                    { label: "Batal" },
+                    {
+                        label: "Kosongkan Papan", cls: "btn-danger", onClick: () => {
+                            U = L.map(r => r.slice());
+                            won = false;
+                            draw();
+                            saveState();
+                            toast("Papan dikosongkan");
+                        }
+                    }
+                ]
+            });
+        };
+
+        $("rb").onclick = () => {
+            openModal({
+                title: "Tampilkan Semua Jawaban?",
+                html: "<p>Seluruh kotak teka-teki akan terisi otomatis dengan kunci jawaban.</p>",
+                actions: [
+                    { label: "Batal" },
+                    {
+                        label: "Tampilkan Jawaban", cls: "btn-danger", onClick: () => {
+                            won = true;
+                            U = L.map(r => r.slice());
+                            draw();
+                            saveState();
+                        }
+                    }
+                ]
+            });
+        };
+
+        function setZoom(px) {
+            cellSize = Math.max(20, Math.min(42, px));
+            document.documentElement.style.setProperty("--s", cellSize + "px");
+            $("zoom-val").textContent = cellSize + "px";
+        }
+        $("zoom-out").onclick = () => setZoom(cellSize - 2);
+        $("zoom-in").onclick = () => setZoom(cellSize + 2);
+
+        function applyClueFilters() {
+            const q = $("clue-search").value.trim().toLowerCase();
+            const hideSolved = $("chk-hide-solved").checked;
+            $("search-clear").style.display = q ? "block" : "none";
+            for (const w of W) {
+                if (!w.li) continue;
+                const match = !q || w.cl.toLowerCase().includes(q) || String(w.n).includes(q);
+                w.li.classList.toggle("search-hidden", !match);
+                w.li.classList.toggle("hide-solved", hideSolved);
+            }
+        }
+        $("clue-search").addEventListener("input", applyClueFilters);
+        $("search-clear").onclick = () => { $("clue-search").value = ""; applyClueFilters() };
+        $("chk-hide-solved").addEventListener("change", applyClueFilters);
+
+        $("clue-tabs").addEventListener("click", e => {
+            const btn = e.target.closest("button[data-tab]");
+            if (!btn) return;
+            const tab = btn.dataset.tab;
+            $("clue-tabs").querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+            $("col-ac").classList.toggle("hidden", tab === "dn");
+            $("col-dn").classList.toggle("hidden", tab === "ac");
+            $("cl").classList.toggle("single-col", tab !== "all");
+        });
+
+        function formatTime(s) {
+            const m = Math.floor(s / 60), sec = s % 60;
+            return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+        }
+        $("timer-txt").textContent = formatTime(seconds);
+        setInterval(() => {
+            if (!paused && !won && !modalOpen) {
+                seconds++;
+                $("timer-txt").textContent = formatTime(seconds);
+                if (seconds % 10 === 0) saveState();
+            }
+        }, 1000);
+
+        $("btn-pause").onclick = () => {
+            paused = !paused;
+            $("btn-pause").textContent = paused ? "▶" : "❚❚";
+            toast(paused ? "Timer dijeda" : "Timer dilanjutkan");
+        };
+
+        function initTheme() {
+            const saved = localStorage.getItem(THEME_KEY);
+            if (saved) document.documentElement.setAttribute("data-theme", saved);
+        }
+        $("btn-theme").onclick = () => {
+            const curTheme = document.documentElement.getAttribute("data-theme");
+            const isDark = curTheme === "dark" || (!curTheme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+            const next = isDark ? "light" : "dark";
+            document.documentElement.setAttribute("data-theme", next);
+            localStorage.setItem(THEME_KEY, next);
+            toast(`Tema ${next === "dark" ? "Gelap" : "Terang"} aktif`);
+        };
+
+        $("btn-help").onclick = () => {
+            openModal({
+                title: "Panduan Bermain",
+                html: `
+      <p>Isi seluruh kotak putih berdasarkan petunjuk <strong>MENDATAR (→)</strong> dan <strong>MENURUN (↓)</strong> bertema Geografi Dunia.</p>
+      <p style="margin-top:8px;"><strong>Pintasan Cepat:</strong><br>
+      • <strong>Klik kotak / Spasi / Tab:</strong> Mengubah arah kata (Mendatar ↔ Menurun).<br>
+      • <strong>Tombol Panah:</strong> Berpindah antar kotak aktif.<br>
+      • <strong>Enter:</strong> Melompat otomatis ke soal berikutnya yang belum selesai.<br>
+      • <strong>Periksa:</strong> Menandai huruf benar (hijau) dan salah (merah).</p>
+    `,
+                actions: [{ label: "Mengerti", cls: "btn-primary" }]
+            });
+        };
+
+        initTheme();
+        if (!loadState()) build(true);
+        else $("timer-txt").textContent = formatTime(seconds);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>WEBAMP</title>
+    <!-- Google Fonts: Plus Jakarta Sans & IBM Plex Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'monospace'],
+                    },
+                    colors: {
+                        canvas: 'var(--bg-canvas)',
+                        card: 'var(--surface-card)',
+                        well: 'var(--surface-well)',
+                        elevated: 'var(--surface-elevated)',
+                        ink: 'var(--ink)',
+                        muted: 'var(--ink-muted)',
+                        accent: 'var(--accent)',
+                        sage: 'var(--secondary)',
+                        ochre: 'var(--ochre)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-canvas: #eae6df;
+            --bg-pattern: rgba(28, 27, 25, 0.04);
+            --surface-card: #f7f5f0;
+            --surface-well: #e3ded5;
+            --surface-elevated: #ffffff;
+            --surface-dark: #23221f;
+            --ink: #1c1b19;
+            --ink-muted: #6e685f;
+            --border-subtle: rgba(28, 27, 25, 0.11);
+            --border-strong: rgba(28, 27, 25, 0.2);
+            --accent: #c85a32;
+            --accent-soft: #f1ded6;
+            --accent-text: #ffffff;
+            --secondary: #526e5a;
+            --ochre: #c28833;
+            --shadow-card: 0 12px 32px -12px rgba(28, 27, 25, 0.12), 0 1px 3px rgba(28, 27, 25, 0.06);
+            --shadow-sm: 0 2px 6px rgba(28, 27, 25, 0.07);
+            --shadow-inset: inset 0 2px 5px rgba(28, 27, 25, 0.07);
+        }
+
+        /* Variasi Tema 2: Nordic Sage & Clay */
+        body.theme-coral {
+            --bg-canvas: #e2e7e0;
+            --bg-pattern: rgba(26, 33, 28, 0.04);
+            --surface-card: #f3f6f1;
+            --surface-well: #d7dfd5;
+            --surface-elevated: #fbfcfa;
+            --surface-dark: #1e2520;
+            --ink: #1a211c;
+            --ink-muted: #5b665e;
+            --border-subtle: rgba(26, 33, 28, 0.11);
+            --border-strong: rgba(26, 33, 28, 0.2);
+            --accent: #b85c44;
+            --accent-soft: #eedfd9;
+            --accent-text: #ffffff;
+            --secondary: #4a6b58;
+            --ochre: #b5893d;
+        }
+
+        /* Variasi Tema 3: Midnight Matte Slate (Warm Dark, Zero Neon) */
+        body.theme-lime {
+            --bg-canvas: #161719;
+            --bg-pattern: rgba(255, 255, 255, 0.025);
+            --surface-card: #202225;
+            --surface-well: #141517;
+            --surface-elevated: #2a2d32;
+            --surface-dark: #101113;
+            --ink: #ece8e0;
+            --ink-muted: #98938a;
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --accent: #c9784f;
+            --accent-soft: #382922;
+            --accent-text: #ffffff;
+            --secondary: #688870;
+            --ochre: #c49245;
+            --shadow-card: 0 18px 40px -12px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+            --shadow-inset: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            background-image:
+                linear-gradient(to right, var(--bg-pattern) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--bg-pattern) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: var(--ink);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Panel & Modul Matte Studio */
+        .studio-panel {
+            background-color: var(--surface-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            box-shadow: var(--shadow-card);
+            transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .studio-well {
+            background-color: var(--surface-well);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            box-shadow: var(--shadow-inset);
+            transition: background-color 0.25s ease, border-color 0.25s ease;
+        }
+
+        .studio-btn {
+            background-color: var(--surface-elevated);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            box-shadow: var(--shadow-sm);
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .studio-btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+            border-color: var(--ink-muted);
+        }
+
+        .studio-btn:active:not(:disabled) {
+            transform: translateY(1px);
+            box-shadow: none;
+        }
+
+        .studio-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .studio-btn.active-state {
+            background-color: var(--accent) !important;
+            color: var(--accent-text) !important;
+            border-color: var(--accent) !important;
+        }
+
+        .studio-btn-primary {
+            background-color: var(--accent);
+            color: var(--accent-text);
+            border-color: var(--accent);
+        }
+
+        .studio-btn-primary:hover:not(:disabled) {
+            filter: brightness(0.94);
+            border-color: var(--accent);
+        }
+
+        .studio-input {
+            background-color: var(--surface-elevated);
+            color: var(--ink);
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            transition: border-color 0.15s ease, background-color 0.25s ease;
+        }
+
+        .studio-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Animasi Piringan Vinyl */
+        @keyframes spinVinyl {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .vinyl-spin {
+            animation: spinVinyl 4s linear infinite;
+        }
+
+        .vinyl-paused {
+            animation-play-state: paused;
+        }
+
+        /* Marquee Judul Lagu */
+        .marquee-wrap {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marqueeAnim 16s linear infinite;
+        }
+
+        .marquee-static {
+            display: inline-block;
+            padding-left: 0;
+            animation: none;
+        }
+
+        @keyframes marqueeAnim {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        /* Custom Range Slider (Horizontal Seek & Volume) */
+        input[type="range"].studio-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        input[type="range"].studio-slider:focus {
+            outline: none;
+        }
+
+        input[type="range"].studio-slider::-webkit-slider-runnable-track {
+            height: 8px;
+            background: var(--surface-well);
+            border: 1px solid var(--border-strong);
+            border-radius: 9999px;
+        }
+
+        input[type="range"].studio-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: var(--accent);
+            border: 2px solid var(--surface-elevated);
+            margin-top: -6px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+            transition: transform 0.1s ease;
+        }
+
+        input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.12);
+        }
+
+        input[type="range"].studio-slider::-moz-range-track {
+            height: 8px;
+            background: var(--surface-well);
+            border: 1px solid var(--border-strong);
+            border-radius: 9999px;
+        }
+
+        input[type="range"].studio-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: var(--accent);
+            border: 2px solid var(--surface-elevated);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Custom Vertical Range Slider untuk Equalizer 10-Band */
+        .eq-slider-wrap {
+            position: relative;
+            width: 26px;
+            height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        input[type="range"].eq-vertical {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 106px;
+            height: 6px;
+            background: var(--surface-card);
+            border: 1px solid var(--border-strong);
+            border-radius: 9999px;
+            transform: rotate(-90deg);
+            cursor: pointer;
+            margin: 0;
+        }
+
+        input[type="range"].eq-vertical::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 20px;
+            border-radius: 4px;
+            background: var(--accent);
+            border: 2px solid var(--surface-elevated);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        input[type="range"].eq-vertical::-moz-range-thumb {
+            width: 14px;
+            height: 20px;
+            border-radius: 4px;
+            background: var(--accent);
+            border: 2px solid var(--surface-elevated);
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Equalizer Bars Animasi di Playlist */
+        .eq-mini-bar {
+            width: 3px;
+            border-radius: 2px;
+            background: var(--accent);
+            animation: bounceBar 0.6s ease-in-out infinite alternate;
+        }
+
+        .eq-mini-bar:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .eq-mini-bar:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes bounceBar {
+            0% {
+                height: 4px;
+            }
+
+            100% {
+                height: 14px;
+            }
+        }
+
+        /* Custom Scrollbar Matte */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-strong);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--ink-muted);
+        }
+    </style>
+</head>
+
+<body class="p-3 sm:p-5 lg:p-7 flex flex-col items-center">
+
+    <!-- Container Utama -->
+    <div class="w-full max-w-7xl flex flex-col gap-5">
+
+        <!-- 1. TOP COMMAND BAR -->
+        <header
+            class="studio-panel px-5 py-3.5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+                <div
+                    class="w-10 h-10 rounded-xl bg-[var(--surface-dark)] text-[#f7f5f0] flex items-center justify-center font-mono font-bold text-sm tracking-tighter select-none shadow-sm">
+                    W//
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-none text-ink">WEBAMP</h1>
+                        <span
+                            class="font-mono text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-[var(--accent-soft)] text-accent border border-[var(--border-subtle)]">STUDIO</span>
+                    </div>
+                    <p class="font-mono text-[11px] font-medium text-muted mt-1 tracking-wide">ANALOG HI-FI AUDIO WORKSTATION</p>
+                </div>
+            </div>
+
+            <!-- Kontrol Tema, Demo Synth, & Shortcut -->
+            <div class="flex flex-wrap items-center gap-2.5 w-full sm:w-auto justify-start sm:justify-end">
+                <!-- Theme Switcher -->
+                <div class="flex items-center rounded-full bg-well border border-[var(--border-subtle)] p-1 gap-1.5"
+                    title="Ganti Tema Warna">
+                    <button type="button" onclick="setTheme('default')"
+                        class="w-5 h-5 rounded-full bg-[#eae6df] border border-[var(--border-strong)] cursor-pointer transition-transform hover:scale-110"
+                        aria-label="Tema Warm Parchment"></button>
+                    <button type="button" onclick="setTheme('coral')"
+                        class="w-5 h-5 rounded-full bg-[#b85c44] border border-[var(--border-strong)] cursor-pointer transition-transform hover:scale-110"
+                        aria-label="Tema Nordic Sage"></button>
+                    <button type="button" onclick="setTheme('lime')"
+                        class="w-5 h-5 rounded-full bg-[#202225] border border-[var(--border-strong)] cursor-pointer transition-transform hover:scale-110"
+                        aria-label="Tema Midnight Matte"></button>
+                </div>
+
+                <!-- Tombol Generate Demo Synth Track -->
+                <button type="button" id="btnDemoSynth"
+                    class="studio-btn studio-btn-primary px-3.5 py-2 text-xs font-mono uppercase tracking-wider">
+                    <span>🎹</span> <span>Demo Synth</span>
+                </button>
+
+                <!-- Tombol Info Shortcut -->
+                <button type="button" id="btnShortcutModal"
+                    class="studio-btn px-3 py-2 text-xs font-mono uppercase tracking-wider"
+                    title="Pintasan Keyboard">
+                    <span>⌨️</span> <span class="hidden sm:inline">Shortcut</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- STUDIO CONSOLE WORKSPACE (Left Library Sidebar + Right Main Console) -->
+        <main class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+            <!-- 2. LEFT SIDEBAR: LIBRARY & QUEUE RAIL (4 Kolom) -->
+            <aside class="lg:col-span-4 studio-panel p-4 sm:p-5 flex flex-col gap-3.5 order-2 lg:order-1">
+                <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-3">
+                    <div>
+                        <h2 class="text-base font-bold tracking-tight text-ink">PLAYLIST &amp; ANTREAN</h2>
+                        <p class="font-mono text-[10px] text-muted uppercase tracking-wider mt-0.5">Local Audio Queue</p>
+                    </div>
+                    <span id="trackCountBadge"
+                        class="font-mono text-[11px] font-semibold px-2.5 py-1 rounded-full bg-well text-ink border border-[var(--border-subtle)]">0
+                        LAGU</span>
+                </div>
+
+                <!-- Search Filter -->
+                <div class="relative">
+                    <input type="text" id="searchInput" placeholder="Cari lagu di playlist..."
+                        class="studio-input w-full px-3.5 py-2 font-mono text-xs font-medium">
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button type="button" id="btnAddFiles"
+                        class="studio-btn studio-btn-primary py-2 px-2 font-mono text-[11px] uppercase">+ Tambah</button>
+                    <button type="button" id="btnRemoveSelected"
+                        class="studio-btn py-2 px-2 font-mono text-[11px] uppercase">- Hapus</button>
+                    <button type="button" id="btnClearAll"
+                        class="studio-btn py-2 px-2 font-mono text-[11px] uppercase">Clear</button>
+                </div>
+
+                <!-- Daftar Lagu -->
+                <div id="playlistContainer"
+                    class="studio-well flex-1 min-h-[260px] max-h-[460px] lg:max-h-[540px] overflow-y-auto divide-y divide-[var(--border-subtle)]">
+                    <!-- Diisi via JS -->
+                </div>
+
+                <!-- Footer Privasi & Info -->
+                <div class="pt-1 font-mono text-[10px] font-medium text-muted text-center tracking-wide">
+                    DRAG &amp; DROP MP3 / WAV / FLAC / OGG / M4A KE LAYAR INI
+                </div>
+            </aside>
+
+            <!-- 3. RIGHT CONSOLE: MAIN DECK + SPLIT FX/EQ RACK (8 Kolom) -->
+            <div class="lg:col-span-8 flex flex-col gap-5 order-1 lg:order-2">
+
+                <!-- PRIMARY PLAYER STAGE -->
+                <section class="studio-panel p-5 sm:p-6 flex flex-col gap-5">
+                    <!-- Header Strip: Format, Size, Status -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
+                        <div class="flex items-center gap-2 font-mono text-[11px] font-semibold">
+                            <span id="badgeFmt"
+                                class="px-2.5 py-0.5 rounded-md bg-well text-ink border border-[var(--border-subtle)] uppercase">READY</span>
+                            <span id="badgeSize"
+                                class="px-2.5 py-0.5 rounded-md bg-well text-muted border border-[var(--border-subtle)]">0.0 MB</span>
+                            <span id="badgeSpeed"
+                                class="px-2.5 py-0.5 rounded-md bg-[var(--accent-soft)] text-accent border border-[var(--border-subtle)]">1.00x</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-2.5 py-1 rounded-full bg-well border border-[var(--border-subtle)]">
+                            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-neutral-400 inline-block"></span>
+                            <span id="badgeStatus"
+                                class="font-mono text-[10px] font-bold uppercase tracking-widest text-ink">STOPPED</span>
+                        </div>
+                    </div>
+
+                    <!-- Turntable Platter + Track Info & Oscilloscope -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+                        <!-- Spinning Vinyl Platter Bay -->
+                        <div
+                            class="md:col-span-4 studio-well p-4 flex flex-col items-center justify-center relative">
+                            <div id="vinylDisc"
+                                class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-[var(--border-strong)] bg-[#1c1b19] relative flex items-center justify-center vinyl-spin vinyl-paused shadow-md">
+                                <!-- Grooves -->
+                                <div class="w-24 h-24 rounded-full border border-neutral-700/80 flex items-center justify-center">
+                                    <div class="w-16 h-16 rounded-full border border-neutral-700/80 flex items-center justify-center">
+                                        <!-- Center Label -->
+                                        <div class="w-10 h-10 rounded-full bg-[var(--accent)] border-2 border-[#f7f5f0]/30 flex items-center justify-center">
+                                            <div class="w-2.5 h-2.5 rounded-full bg-[#f7f5f0]"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="font-mono text-[10px] font-semibold mt-3 uppercase tracking-widest text-muted">ANALOG DECK A</span>
+                        </div>
+
+                        <!-- Track Title + Interactive Timecode + Spectrum Analyzer -->
+                        <div class="md:col-span-8 flex flex-col gap-3.5 min-w-0">
+                            <!-- Track Marquee Title & Interactive Timecode -->
+                            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-mono text-[10px] font-semibold uppercase tracking-widest text-muted mb-1">
+                                        SEDANG DIPUTAR
+                                    </div>
+                                    <div class="marquee-wrap studio-well px-3.5 py-2.5">
+                                        <span id="trackTitle"
+                                            class="marquee-static font-bold text-base sm:text-lg tracking-tight text-ink">Tambahkan lagu atau klik "Demo Synth"</span>
+                                    </div>
+                                </div>
+
+                                <!-- Interactive Timecode (Klik untuk waktu berjalan / tersisa) -->
+                                <button type="button" id="timeDisplay"
+                                    title="Klik untuk ganti waktu berjalan / tersisa"
+                                    class="studio-btn px-4 py-2 flex flex-col items-center justify-center min-w-[118px]">
+                                    <span id="timeValue"
+                                        class="font-mono text-xl sm:text-2xl font-bold leading-none tracking-tight tabular-nums">00:00</span>
+                                    <span id="timeModeLabel"
+                                        class="font-mono text-[9px] font-semibold uppercase tracking-widest text-muted mt-1">BERJALAN</span>
+                                </button>
+                            </div>
+
+                            <!-- Real-Time Audio Visualizer Bay -->
+                            <div class="rounded-xl bg-[var(--surface-dark)] border border-[var(--border-strong)] p-3 flex flex-col gap-2 shadow-inner">
+                                <div class="flex items-center justify-between font-mono text-[10px]">
+                                    <span class="font-semibold text-[#d49a45] tracking-wider">● SPECTRUM ANALYZER</span>
+                                    <div class="flex gap-1 bg-black/25 p-0.5 rounded-lg">
+                                        <button type="button" data-viz="bars"
+                                            class="viz-mode-btn px-2 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer transition-colors"
+                                            style="background-color: #c85a32; color: #ffffff;">BARS</button>
+                                        <button type="button" data-viz="wave"
+                                            class="viz-mode-btn px-2 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer transition-colors"
+                                            style="background-color: transparent; color: #b8b2a6;">WAVE</button>
+                                        <button type="button" data-viz="matrix"
+                                            class="viz-mode-btn px-2 py-0.5 rounded-md text-[10px] font-semibold cursor-pointer transition-colors"
+                                            style="background-color: transparent; color: #b8b2a6;">MATRIX</button>
+                                    </div>
+                                </div>
+                                <div class="w-full h-24 rounded-lg bg-black/35 border border-white/5 relative overflow-hidden">
+                                    <canvas id="vizCanvas" class="w-full h-full block"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Custom Seek Bar dengan Hover Preview -->
+                    <div class="flex flex-col gap-1.5 pt-1">
+                        <div class="flex justify-between font-mono text-[11px] font-medium text-muted tabular-nums">
+                            <span id="seekCurrent">00:00</span>
+                            <span id="seekHoverHint" class="uppercase tracking-wider text-[10px]">GESER UNTUK SEEK</span>
+                            <span id="seekTotal">--:--</span>
+                        </div>
+                        <input type="range" id="seekBar" class="studio-slider" min="0" max="1000" value="0"
+                            aria-label="Posisi lagu">
+                    </div>
+
+                    <!-- Tactile Transport Controls & Volume Dock -->
+                    <div
+                        class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2 border-t border-[var(--border-subtle)]">
+                        <!-- Tombol Utama -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="btnPrev" class="studio-btn w-10 h-10 text-base"
+                                title="Sebelumnya">⏮</button>
+                            <button type="button" id="btnPlayPause"
+                                class="studio-btn studio-btn-primary px-6 h-10 rounded-full text-sm font-bold tracking-wide"
+                                title="Putar / Jeda (Spasi)">▶ PUTAR</button>
+                            <button type="button" id="btnStop" class="studio-btn w-10 h-10 text-sm"
+                                title="Berhenti">■</button>
+                            <button type="button" id="btnNext" class="studio-btn w-10 h-10 text-base"
+                                title="Berikutnya">⏭</button>
+                            <div class="h-6 w-px bg-[var(--border-subtle)] mx-1 hidden sm:block"></div>
+                            <button type="button" id="btnShuffle" class="studio-btn px-3 h-10 font-mono text-[11px]"
+                                title="Acak Lagu">SHUF</button>
+                            <button type="button" id="btnRepeat" class="studio-btn px-3 h-10 font-mono text-[11px]"
+                                title="Ulangi Playlist">LOOP</button>
+                        </div>
+
+                        <!-- Volume Slider + Mute -->
+                        <div
+                            class="flex items-center gap-2.5 studio-well px-3.5 py-2 sm:w-52">
+                            <button type="button" id="btnMute"
+                                class="font-mono text-sm font-bold cursor-pointer select-none"
+                                title="Bisukan / Suarakan">🔊</button>
+                            <input type="range" id="volBar" class="studio-slider" min="0" max="100" value="80"
+                                aria-label="Volume">
+                            <span id="volText" class="font-mono text-[11px] font-semibold w-9 text-right tabular-nums">80%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- BOTTOM SPLIT RACK: VIBE LAB + 10-BAND EQ -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
+
+                    <!-- 4. VIBE & SPEED LAB (5 Kolom) -->
+                    <section class="md:col-span-5 studio-panel p-5 flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+                            <h2 class="text-base font-bold tracking-tight">VIBE &amp; SPEED LAB</h2>
+                            <!-- Sleep Timer Pill -->
+                            <button type="button" id="btnSleepTimer"
+                                class="studio-btn px-2.5 py-1 rounded-full font-mono text-[10px]"
+                                title="Timer Tidur Otomatis">
+                                <span>⏱️</span> <span id="sleepLabel">SLEEP: OFF</span>
+                            </button>
+                        </div>
+
+                        <!-- Preset Mode: Normal, Slowed+Lofi, Nightcore, Vaporwave -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" data-vibe="normal"
+                                class="vibe-btn studio-btn py-2.5 px-2.5 flex flex-col items-center active-state">
+                                <span class="text-xs font-bold">NORMAL</span>
+                                <span class="font-mono text-[10px] opacity-80">1.00x</span>
+                            </button>
+                            <button type="button" data-vibe="slowed"
+                                class="vibe-btn studio-btn py-2.5 px-2.5 flex flex-col items-center">
+                                <span class="text-xs font-bold">SLOWED+LOFI</span>
+                                <span class="font-mono text-[10px] opacity-80">0.85x + WARM</span>
+                            </button>
+                            <button type="button" data-vibe="nightcore"
+                                class="vibe-btn studio-btn py-2.5 px-2.5 flex flex-col items-center">
+                                <span class="text-xs font-bold">NIGHTCORE</span>
+                                <span class="font-mono text-[10px] opacity-80">1.25x + BRIGHT</span>
+                            </button>
+                            <button type="button" data-vibe="vaporwave"
+                                class="vibe-btn studio-btn py-2.5 px-2.5 flex flex-col items-center">
+                                <span class="text-xs font-bold">VAPORWAVE</span>
+                                <span class="font-mono text-[10px] opacity-80">0.75x + DEEP</span>
+                            </button>
+                        </div>
+
+                        <!-- Custom Speed Slider -->
+                        <div class="studio-well p-3 flex flex-col gap-2">
+                            <div class="flex justify-between items-center font-mono text-[11px] font-semibold">
+                                <span class="text-muted">TEMPO / PITCH RATE</span>
+                                <span id="speedReadout"
+                                    class="px-2 py-0.5 rounded-md bg-[var(--surface-dark)] text-[#f7f5f0] tabular-nums">1.00x</span>
+                            </div>
+                            <input type="range" id="speedSlider" class="studio-slider" min="50" max="150" value="100"
+                                aria-label="Kecepatan Putar">
+                        </div>
+                    </section>
+
+                    <!-- 5. 10-BAND PARAMETRIC EQUALIZER (7 Kolom) -->
+                    <section class="md:col-span-7 studio-panel p-5 flex flex-col justify-between gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+                            <div class="flex items-center gap-2">
+                                <h2 class="text-base font-bold tracking-tight">10-BAND EQ</h2>
+                                <button type="button" id="btnEqPower"
+                                    class="studio-btn px-2.5 py-0.5 rounded-full font-mono text-[10px] active-state">ON</button>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <select id="eqPresetSelect" aria-label="Preset Equalizer"
+                                    class="studio-input font-mono text-[11px] font-semibold px-2.5 py-1 cursor-pointer">
+                                    <option value="flat">PRESET: FLAT</option>
+                                    <option value="bass">BASS BOOST</option>
+                                    <option value="lofi">LO-FI CHILL</option>
+                                    <option value="vocal">VOCAL POP</option>
+                                    <option value="electronic">ELECTRONIC</option>
+                                    <option value="rock">ROCK / INDIE</option>
+                                </select>
+                                <button type="button" id="btnEqReset"
+                                    class="studio-btn px-2.5 py-1 font-mono text-[10px]"
+                                    title="Reset EQ">RESET</button>
+                            </div>
+                        </div>
+
+                        <!-- 10 Sliders Container -->
+                        <div id="eqBandsContainer"
+                            class="studio-well p-3 flex items-center justify-between gap-1 overflow-x-auto">
+                            <!-- Diisi otomatis via JS -->
+                        </div>
+                    </section>
+
+                </div>
+
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" accept="audio/*" multiple hidden>
+
+    <!-- Fullscreen Drag & Drop Overlay -->
+    <div id="dropOverlay"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-6 pointer-events-none">
+        <div class="studio-panel p-8 sm:p-12 text-center max-w-md border-2 border-[var(--accent)]">
+            <div class="text-5xl mb-3">💿</div>
+            <h3 class="text-2xl font-bold uppercase tracking-tight text-ink">LEPAS FILE AUDIO DI SINI</h3>
+            <p class="font-mono text-xs font-medium text-muted mt-2">MP3, FLAC, WAV, OGG, M4A, AAC SIAP DIPUTAR</p>
+        </div>
+    </div>
+
+    <!-- Modal Pintasan Keyboard -->
+    <div id="shortcutModal"
+        class="fixed inset-0 bg-black/55 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="studio-panel p-6 max-w-md w-full flex flex-col gap-4">
+            <div class="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2.5">
+                <h3 class="text-lg font-bold tracking-tight">PINTASAN KEYBOARD</h3>
+                <button type="button" id="btnCloseShortcut"
+                    class="studio-btn w-8 h-8 rounded-full font-mono text-xs">✕</button>
+            </div>
+            <div class="flex flex-col gap-2 font-mono text-xs font-medium">
+                <div class="flex justify-between items-center studio-well px-3.5 py-2.5">
+                    <span>PUTAR / JEDA</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--surface-elevated)] border border-[var(--border-strong)] font-bold">SPASI</span>
+                </div>
+                <div class="flex justify-between items-center studio-well px-3.5 py-2.5">
+                    <span>MAJU / MUNDUR 5 DETIK</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--surface-elevated)] border border-[var(--border-strong)] font-bold">← / →</span>
+                </div>
+                <div class="flex justify-between items-center studio-well px-3.5 py-2.5">
+                    <span>VOLUME NAIK / TURUN</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--surface-elevated)] border border-[var(--border-strong)] font-bold">↑ / ↓</span>
+                </div>
+                <div class="flex justify-between items-center studio-well px-3.5 py-2.5">
+                    <span>BISUKAN AUDIO (MUTE)</span>
+                    <span class="px-2 py-0.5 rounded bg-[var(--surface-elevated)] border border-[var(--border-strong)] font-bold">M</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastBox"
+        class="fixed bottom-5 right-5 z-50 hidden rounded-xl bg-[var(--surface-dark)] text-[#f7f5f0] border border-white/10 shadow-lg font-mono text-xs font-medium px-4 py-3">
+        Notifikasi
+    </div>
+
+    <script>
+        // =========================================================================
+        // INISIALISASI STATE & ELEMEN DOM
+        // =========================================================================
+        const $ = id => document.getElementById(id);
+        const audio = new Audio();
+        audio.preload = "metadata";
+        // Mempertahankan pitch alami kecuali saat mode khusus diatur
+        audio.preservesPitch = true;
+
+        let playlist = [];
+        let currentIndex = -1;
+        let selectedIndex = -1;
+        let isShuffle = false;
+        let isRepeat = false;
+        let isSeeking = false;
+        let showRemaining = false;
+        let eqEnabled = true;
+        let vizMode = 'bars'; // 'bars' | 'wave' | 'matrix'
+        let lastVolume = 0.8;
+
+        // Web Audio API Nodes
+        let audioCtx = null;
+        let analyser = null;
+        let eqFilters = [];
+        let lofiFilter = null;
+        let peaks = new Array(24).fill(0);
+
+        // Sleep Timer State
+        let sleepMinutes = 0;
+        let sleepSecondsLeft = 0;
+        let sleepInterval = null;
+
+        // Frekuensi 10-Band EQ (Sama dengan WebAmp klasik)
+        const FREQS = [60, 170, 310, 600, 1000, 3000, 6000, 12000, 14000, 16000];
+        const FREQ_LABELS = ["60", "170", "310", "600", "1K", "3K", "6K", "12K", "14K", "16K"];
+
+        const EQ_PRESETS = {
+            flat: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+            bass: [8, 6.5, 4.5, 2, 0, 0, 1, 2, 2.5, 3],
+            lofi: [4, 3, 1, 0, -1.5, -3, -5, -7, -8, -9],
+            vocal: [-2, -1, 0, 2.5, 4.5, 4.5, 3, 1.5, 0, -1],
+            electronic: [6.5, 5, 1.5, -1, -1.5, 1.5, 3.5, 5, 6, 6.5],
+            rock: [5, 3.5, 1.5, -1, -1.5, 1, 3.5, 5, 5.5, 5.5]
+        };
+
+        // =========================================================================
+        // TOAST & THEME SWITCHER
+        // =========================================================================
+        let toastTimeout;
+        function showToast(msg) {
+            const box = $("toastBox");
+            box.textContent = "⚡ " + msg;
+            box.classList.remove("hidden");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add("hidden");
+            }, 2600);
+        }
+
+        function setTheme(themeName) {
+            document.body.classList.remove("theme-coral", "theme-lime");
+            if (themeName === "coral") document.body.classList.add("theme-coral");
+            if (themeName === "lime") document.body.classList.add("theme-lime");
+            showToast("Tema diganti: " + themeName.toUpperCase());
+        }
+
+        // =========================================================================
+        // BANGUN UI 10-BAND EQUALIZER
+        // =========================================================================
+        const eqContainer = $("eqBandsContainer");
+        FREQS.forEach((freq, idx) => {
+            const col = document.createElement("div");
+            col.className = "flex flex-col items-center gap-1 min-w-[30px]";
+            col.innerHTML = `
+        <span class="font-mono text-[9px] font-semibold text-muted tabular-nums" id="eqVal-${idx}">0</span>
+        <div class="eq-slider-wrap">
+          <input type="range" class="eq-vertical" id="eqBand-${idx}" min="-12" max="12" step="0.5" value="0" aria-label="EQ ${FREQ_LABELS[idx]} Hz">
+        </div>
+        <span class="font-mono text-[10px] font-semibold bg-[var(--surface-elevated)] text-ink border border-[var(--border-subtle)] rounded px-1.5 py-0.5">${FREQ_LABELS[idx]}</span>
+      `;
+            eqContainer.appendChild(col);
+
+            const slider = col.querySelector("input");
+            slider.addEventListener("input", () => {
+                $("eqVal-" + idx).textContent = (slider.value > 0 ? "+" : "") + slider.value;
+                applyEqGains();
+            });
+        });
+
+        function applyEqGains() {
+            if (!eqFilters.length) return;
+            FREQS.forEach((_, idx) => {
+                const val = Number($("eqBand-" + idx).value);
+                eqFilters[idx].gain.value = eqEnabled ? val : 0;
+            });
+        }
+
+        $("btnEqPower").onclick = () => {
+            eqEnabled = !eqEnabled;
+            const btn = $("btnEqPower");
+            btn.textContent = eqEnabled ? "ON" : "OFF";
+            btn.classList.toggle("active-state", eqEnabled);
+            applyEqGains();
+            showToast("Equalizer " + (eqEnabled ? "Aktif" : "Dimatikan"));
+        };
+
+        $("btnEqReset").onclick = () => {
+            $("eqPresetSelect").value = "flat";
+            setEqPreset("flat");
+            showToast("Equalizer di-reset ke Flat");
+        };
+
+        $("eqPresetSelect").onchange = e => {
+            setEqPreset(e.target.value);
+            showToast("Preset EQ: " + e.target.options[e.target.selectedIndex].text);
+        };
+
+        function setEqPreset(presetKey) {
+            const values = EQ_PRESETS[presetKey] || EQ_PRESETS.flat;
+            values.forEach((val, idx) => {
+                const slider = $("eqBand-" + idx);
+                slider.value = val;
+                $("eqVal-" + idx).textContent = (val > 0 ? "+" : "") + val;
+            });
+            applyEqGains();
+        }
+
+        // =========================================================================
+        // WEB AUDIO API ENGINE (10-Band BiquadFilter + LoFi Filter + Analyser)
+        // =========================================================================
+        function initAudioEngine() {
+            if (audioCtx) return;
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+
+            audioCtx = new AudioContextClass();
+            const source = audioCtx.createMediaElementSource(audio);
+            let currentNode = source;
+
+            // Rantai 10-Band Peaking Filters
+            FREQS.forEach(freq => {
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = "peaking";
+                filter.frequency.value = freq;
+                filter.Q.value = 1.25;
+                filter.gain.value = 0;
+                currentNode.connect(filter);
+                currentNode = filter;
+                eqFilters.push(filter);
+            });
+
+            // Low-pass hangat untuk efek Slowed + Lo-Fi
+            lofiFilter = audioCtx.createBiquadFilter();
+            lofiFilter.type = "lowpass";
+            lofiFilter.frequency.value = 20000;
+            currentNode.connect(lofiFilter);
+            currentNode = lofiFilter;
+
+            // Analyser untuk Visualizer
+            analyser = audioCtx.createAnalyser();
+            analyser.fftSize = 256;
+            analyser.smoothingTimeConstant = 0.82;
+            currentNode.connect(analyser);
+            analyser.connect(audioCtx.destination);
+
+            applyEqGains();
+        }
+
+        // =========================================================================
+        // TRENDING FX & SPEED / PITCH LAB
+        // =========================================================================
+        function setPlaybackVibe(rate, lowpassFreq, preservePitch, vibeKey) {
+            audio.playbackRate = rate;
+            audio.preservesPitch = preservePitch;
+            $("speedSlider").value = Math.round(rate * 100);
+            $("speedReadout").textContent = rate.toFixed(2) + "x";
+            $("badgeSpeed").textContent = rate.toFixed(2) + "x";
+
+            if (lofiFilter && audioCtx) {
+                lofiFilter.frequency.setTargetAtTime(lowpassFreq, audioCtx.currentTime, 0.05);
+            }
+
+            document.querySelectorAll(".vibe-btn").forEach(btn => {
+                btn.classList.toggle("active-state", btn.dataset.vibe === vibeKey);
+            });
+        }
+
+        document.querySelectorAll(".vibe-btn").forEach(btn => {
+            btn.onclick = () => {
+                initAudioEngine();
+                const vibe = btn.dataset.vibe;
+                if (vibe === "normal") {
+                    setPlaybackVibe(1.0, 20000, true, "normal");
+                    showToast("Mode: Normal (1.00x)");
+                } else if (vibe === "slowed") {
+                    setPlaybackVibe(0.85, 3400, false, "slowed");
+                    showToast("Mode: Slowed + Lo-Fi Warmth (0.85x)");
+                } else if (vibe === "nightcore") {
+                    setPlaybackVibe(1.25, 20000, false, "nightcore");
+                    showToast("Mode: Nightcore High-Pitch (1.25x)");
+                } else if (vibe === "vaporwave") {
+                    setPlaybackVibe(0.75, 2600, false, "vaporwave");
+                    showToast("Mode: Vaporwave Deep (0.75x)");
+                }
+            };
+        });
+
+        $("speedSlider").oninput = e => {
+            const rate = Number(e.target.value) / 100;
+            audio.playbackRate = rate;
+            $("speedReadout").textContent = rate.toFixed(2) + "x";
+            $("badgeSpeed").textContent = rate.toFixed(2) + "x";
+            document.querySelectorAll(".vibe-btn").forEach(b => b.classList.remove("active-state"));
+        };
+
+        // =========================================================================
+        // SLEEP TIMER
+        // =========================================================================
+        const SLEEP_STEPS = [0, 15, 30, 60];
+        $("btnSleepTimer").onclick = () => {
+            const nextIdx = (SLEEP_STEPS.indexOf(sleepMinutes) + 1) % SLEEP_STEPS.length;
+            sleepMinutes = SLEEP_STEPS[nextIdx];
+            clearInterval(sleepInterval);
+
+            if (sleepMinutes === 0) {
+                $("sleepLabel").textContent = "SLEEP: OFF";
+                $("btnSleepTimer").classList.remove("active-state");
+                showToast("Sleep Timer dimatikan");
+            } else {
+                sleepSecondsLeft = sleepMinutes * 60;
+                $("btnSleepTimer").classList.add("active-state");
+                updateSleepDisplay();
+                showToast(`Sleep Timer diatur: ${sleepMinutes} menit`);
+                sleepInterval = setInterval(() => {
+                    sleepSecondsLeft--;
+                    if (sleepSecondsLeft <= 0) {
+                        clearInterval(sleepInterval);
+                        sleepMinutes = 0;
+                        $("sleepLabel").textContent = "SLEEP: OFF";
+                        $("btnSleepTimer").classList.remove("active-state");
+                        audio.pause();
+                        showToast("Sleep Timer selesai — Musik dijeda");
+                    } else {
+                        updateSleepDisplay();
+                    }
+                }, 1000);
+            }
+        };
+
+        function updateSleepDisplay() {
+            const m = Math.floor(sleepSecondsLeft / 60);
+            const s = sleepSecondsLeft % 60;
+            $("sleepLabel").textContent = `SLEEP: ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        // =========================================================================
+        // PROCEDURAL DEMO SYNTH TRACK GENERATOR (Langsung bisa dicoba!)
+        // =========================================================================
+        $("btnDemoSynth").onclick = () => {
+            try {
+                showToast("Meracik Demo Lo-Fi Synthwave Beat...");
+                const sampleRate = 44100;
+                const duration = 16; // 16 detik loopable chill synthwave
+                const totalSamples = sampleRate * duration;
+                const buffer = new ArrayBuffer(44 + totalSamples * 2);
+                const view = new DataView(buffer);
+
+                const writeStr = (offset, str) => {
+                    for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i));
+                };
+
+                writeStr(0, "RIFF");
+                view.setUint32(4, 36 + totalSamples * 2, true);
+                writeStr(8, "WAVE");
+                writeStr(12, "fmt ");
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true); // PCM
+                view.setUint16(22, 1, true); // Mono
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeStr(36, "data");
+                view.setUint32(40, totalSamples * 2, true);
+
+                // Chord Progression Lo-Fi (Fmaj7 - Em7 - Dm7 - Cmaj7)
+                const chords = [
+                    [174.61, 220.00, 261.63, 329.63],
+                    [164.81, 196.00, 246.94, 293.66],
+                    [146.83, 174.61, 220.00, 261.63],
+                    [130.81, 164.81, 196.00, 246.94]
+                ];
+
+                for (let i = 0; i < totalSamples; i++) {
+                    const t = i / sampleRate;
+                    const bar = Math.floor(t / 4) % 4;
+                    const beatTime = t % 0.5; // 120 BPM half-beat
+
+                    // Warm Electric Piano Chords
+                    let chordSample = 0;
+                    const chord = chords[bar];
+                    for (let c = 0; c < chord.length; c++) {
+                        const wobble = 1 + 0.003 * Math.sin(2 * Math.PI * 3.5 * t); // Tape flutter
+                        chordSample += Math.sin(2 * Math.PI * chord[c] * wobble * t) * 0.12;
+                    }
+
+                    // Deep Sub Bass
+                    const bassFreq = chord[0] / 2;
+                    const bass = Math.sin(2 * Math.PI * bassFreq * t) * 0.25;
+
+                    // Punchy Kick Drum setiap 0.5s
+                    let kick = 0;
+                    if (beatTime < 0.18) {
+                        const kEnv = Math.exp(-beatTime * 24);
+                        const kFreq = 120 * Math.exp(-beatTime * 28) + 42;
+                        kick = Math.sin(2 * Math.PI * kFreq * beatTime) * kEnv * 0.45;
+                    }
+
+                    // Soft Hi-Hat setiap 0.25s
+                    const hatTime = t % 0.25;
+                    let hat = 0;
+                    if (hatTime < 0.04) {
+                        hat = (Math.random() * 2 - 1) * Math.exp(-hatTime * 90) * 0.09;
+                    }
+
+                    // Vinyl Crackle halus
+                    const crackle = Math.random() > 0.996 ? (Math.random() * 2 - 1) * 0.06 : 0;
+
+                    let mix = chordSample + bass + kick + hat + crackle;
+                    mix = Math.max(-0.95, Math.min(0.95, mix));
+                    view.setInt16(44 + i * 2, mix * 32767, true);
+                }
+
+                const blob = new Blob([buffer], { type: "audio/wav" });
+                const url = URL.createObjectURL(blob);
+                const demoTrack = {
+                    name: "Midnight Depok Lo-Fi (WebAmp Synth Demo)",
+                    ext: "SYNTH",
+                    url,
+                    dur: duration,
+                    size: blob.size
+                };
+
+                playlist.push(demoTrack);
+                isRepeat = true;
+                $("btnRepeat").classList.add("active-state");
+                renderPlaylist();
+                playTrack(playlist.length - 1);
+            } catch (err) {
+                showToast("Gagal membuat Demo Synth");
+            }
+        };
+
+        // =========================================================================
+        // MANAJEMEN PLAYLIST & FILE LOKAL
+        // =========================================================================
+        function formatTime(sec) {
+            if (!Number.isFinite(sec) || sec < 0) return "--:--";
+            const s = Math.floor(sec);
+            const mins = Math.floor(s / 60);
+            const rem = s % 60;
+            return String(mins).padStart(2, "0") + ":" + String(rem).padStart(2, "0");
+        }
+
+        function renderPlaylist() {
+            const container = $("playlistContainer");
+            const query = $("searchInput").value.trim().toLowerCase();
+            container.innerHTML = "";
+
+            $("trackCountBadge").textContent = `${playlist.length} LAGU`;
+
+            if (playlist.length === 0) {
+                container.innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center gap-2">
+            <span class="text-3xl">🎧</span>
+            <p class="font-bold text-sm text-ink">Playlist masih kosong nih!</p>
+            <p class="font-mono text-[11px] text-muted max-w-xs leading-relaxed">Klik <b>+ Tambah</b>, seret file musik ke sini, atau klik <b>Demo Synth</b> di atas untuk langsung dengar.</p>
+          </div>
+        `;
+                return;
+            }
+
+            const filtered = playlist
+                .map((track, originalIndex) => ({ track, originalIndex }))
+                .filter(item => item.track.name.toLowerCase().includes(query));
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="p-6 text-center font-mono text-xs font-bold">Tidak ada lagu yang cocok dengan "${query}"</div>`;
+                return;
+            }
+
+            filtered.forEach(({ track, originalIndex }) => {
+                const isCurrent = originalIndex === currentIndex;
+                const isSelected = originalIndex === selectedIndex;
+
+                const row = document.createElement("div");
+                row.className = `flex items-center justify-between gap-3 px-3.5 py-2.5 cursor-pointer transition-colors ${isCurrent ? "bg-[var(--accent-soft)] font-bold" : isSelected ? "bg-[var(--surface-elevated)] font-semibold" : "hover:bg-[var(--surface-elevated)]/60"
+                    }`;
+
+                row.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="font-mono text-[10px] font-semibold w-6 text-center rounded bg-[var(--surface-dark)] text-[#f7f5f0] py-0.5 shrink-0">${originalIndex + 1}</span>
+            ${isCurrent && !audio.paused ? `
+              <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
+                <span class="eq-mini-bar"></span>
+                <span class="eq-mini-bar"></span>
+                <span class="eq-mini-bar"></span>
+              </div>
+            ` : ""}
+            <span class="truncate text-sm text-ink">${track.name}</span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="hidden sm:inline font-mono text-[10px] font-medium bg-[var(--surface-elevated)] text-muted border border-[var(--border-subtle)] rounded px-1.5 py-0.5">${track.ext}</span>
+            <span class="font-mono text-[11px] font-semibold text-muted tabular-nums">${formatTime(track.dur)}</span>
+            <button type="button" class="remove-row-btn w-6 h-6 rounded-md bg-[var(--surface-elevated)] border border-[var(--border-strong)] text-muted font-mono text-[11px] font-bold flex items-center justify-center hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)] transition-colors" title="Hapus lagu ini">✕</button>
+          </div>
+        `;
+
+                // Klik baris untuk langsung memutar & memilih
+                row.onclick = e => {
+                    if (e.target.closest(".remove-row-btn")) return;
+                    selectedIndex = originalIndex;
+                    playTrack(originalIndex);
+                };
+
+                // Tombol hapus per baris
+                row.querySelector(".remove-row-btn").onclick = e => {
+                    e.stopPropagation();
+                    removeTrackAt(originalIndex);
+                };
+
+                container.appendChild(row);
+            });
+        }
+
+        function addAudioFiles(fileList) {
+            const validFiles = [...fileList].filter(
+                f => f.type.startsWith("audio/") || /\.(mp3|ogg|wav|flac|m4a|aac|opus)$/i.test(f.name)
+            );
+
+            if (!validFiles.length) {
+                showToast("Format file tidak didukung. Gunakan MP3/WAV/FLAC/OGG.");
+                return;
+            }
+
+            const firstNewIndex = playlist.length;
+            validFiles.forEach(file => {
+                const trackObj = {
+                    name: file.name.replace(/\.[^.]+$/, ""),
+                    ext: (file.name.split(".").pop() || "AUDIO").toUpperCase(),
+                    url: URL.createObjectURL(file),
+                    dur: NaN,
+                    size: file.size
+                };
+                playlist.push(trackObj);
+
+                const tempAudio = new Audio();
+                tempAudio.preload = "metadata";
+                tempAudio.src = trackObj.url;
+                tempAudio.onloadedmetadata = () => {
+                    trackObj.dur = tempAudio.duration;
+                    if (playlist[currentIndex] === trackObj) {
+                        $("seekTotal").textContent = formatTime(trackObj.dur);
+                    }
+                    renderPlaylist();
+                };
+            });
+
+            renderPlaylist();
+            showToast(`${validFiles.length} lagu ditambahkan ke playlist`);
+
+            if (currentIndex < 0 && playlist.length > 0) {
+                playTrack(firstNewIndex);
+            }
+        }
+
+        function removeTrackAt(idx) {
+            if (idx < 0 || idx >= playlist.length) return;
+            const [removed] = playlist.splice(idx, 1);
+            URL.revokeObjectURL(removed.url);
+
+            if (idx === currentIndex) {
+                audio.pause();
+                audio.removeAttribute("src");
+                audio.load();
+                currentIndex = -1;
+                resetDeckDisplay();
+            } else if (idx < currentIndex) {
+                currentIndex--;
+            }
+
+            selectedIndex = Math.min(selectedIndex, playlist.length - 1);
+            renderPlaylist();
+            showToast("Lagu dihapus dari antrean");
+        }
+
+        function resetDeckDisplay() {
+            const titleEl = $("trackTitle");
+            titleEl.textContent = "Tambahkan lagu atau klik \"Demo Synth\"";
+            titleEl.className = "marquee-static font-bold text-base sm:text-lg tracking-tight text-ink";
+            $("badgeFmt").textContent = "READY";
+            $("badgeSize").textContent = "0.0 MB";
+            $("badgeStatus").textContent = "STOPPED";
+            $("statusDot").className = "w-2.5 h-2.5 rounded-full bg-neutral-400 inline-block";
+            $("timeValue").textContent = "00:00";
+            $("seekCurrent").textContent = "00:00";
+            $("seekTotal").textContent = "--:--";
+            $("seekBar").value = 0;
+            $("btnPlayPause").textContent = "▶ PUTAR";
+            $("vinylDisc").classList.add("vinyl-paused");
+        }
+
+        function playTrack(idx) {
+            if (idx < 0 || idx >= playlist.length) return;
+            initAudioEngine();
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => { });
+            }
+
+            currentIndex = idx;
+            selectedIndex = idx;
+            const track = playlist[idx];
+
+            audio.src = track.url;
+            // Pertahankan speed slider saat pindah lagu
+            audio.playbackRate = Number($("speedSlider").value) / 100;
+
+            audio.play().catch(() => {
+                $("badgeStatus").textContent = "PAUSED";
+            });
+
+            const titleEl = $("trackTitle");
+            titleEl.textContent = `${idx + 1}. ${track.name}`;
+            // Aktifkan marquee jika judul panjang
+            if (track.name.length > 28) {
+                titleEl.className = "marquee-text font-bold text-base sm:text-lg tracking-tight text-ink";
+            } else {
+                titleEl.className = "marquee-static font-bold text-base sm:text-lg tracking-tight text-ink";
+            }
+
+            $("badgeFmt").textContent = track.ext;
+            $("badgeSize").textContent = (track.size / 1048576).toFixed(1) + " MB";
+            $("seekTotal").textContent = formatTime(track.dur);
+            renderPlaylist();
+        }
+
+        function getNextTrackIndex(direction) {
+            if (!playlist.length) return -1;
+            if (isShuffle && playlist.length > 1) {
+                let rand;
+                do {
+                    rand = Math.floor(Math.random() * playlist.length);
+                } while (rand === currentIndex);
+                return rand;
+            }
+            const next = currentIndex + direction;
+            if (next >= playlist.length) return isRepeat ? 0 : -1;
+            if (next < 0) return isRepeat ? playlist.length - 1 : 0;
+            return next;
+        }
+
+        // =========================================================================
+        // KONTROL TRANSPORT, VOLUME & SEEK
+        // =========================================================================
+        $("btnPlayPause").onclick = () => {
+            if (currentIndex < 0) {
+                if (playlist.length > 0) playTrack(selectedIndex >= 0 ? selectedIndex : 0);
+                else $("fileInput").click();
+                return;
+            }
+            initAudioEngine();
+            if (audioCtx && audioCtx.state === "suspended") audioCtx.resume().catch(() => { });
+            if (audio.paused) audio.play().catch(() => { });
+            else audio.pause();
+        };
+
+        $("btnStop").onclick = () => {
+            audio.pause();
+            audio.currentTime = 0;
+            $("badgeStatus").textContent = "STOPPED";
+            $("statusDot").className = "w-2.5 h-2.5 rounded-full bg-neutral-400 inline-block";
+            $("btnPlayPause").textContent = "▶ PUTAR";
+            $("vinylDisc").classList.add("vinyl-paused");
+            renderPlaylist();
+        };
+
+        $("btnNext").onclick = () => {
+            const next = getNextTrackIndex(1);
+            if (next >= 0) playTrack(next);
+        };
+
+        $("btnPrev").onclick = () => {
+            if (audio.currentTime > 3) {
+                audio.currentTime = 0;
+            } else {
+                const prev = getNextTrackIndex(-1);
+                if (prev >= 0) playTrack(prev);
+            }
+        };
+
+        $("btnShuffle").onclick = e => {
+            isShuffle = !isShuffle;
+            e.currentTarget.classList.toggle("active-state", isShuffle);
+            showToast("Shuffle: " + (isShuffle ? "ON" : "OFF"));
+        };
+
+        $("btnRepeat").onclick = e => {
+            isRepeat = !isRepeat;
+            e.currentTarget.classList.toggle("active-state", isRepeat);
+            showToast("Loop Playlist: " + (isRepeat ? "ON" : "OFF"));
+        };
+
+        // Volume & Mute
+        audio.volume = 0.8;
+        $("volBar").oninput = e => {
+            const val = Number(e.target.value) / 100;
+            audio.volume = val;
+            if (val > 0) lastVolume = val;
+            $("volText").textContent = Math.round(val * 100) + "%";
+            $("btnMute").textContent = val === 0 ? "🔇" : val < 0.5 ? "🔉" : "🔊";
+        };
+
+        $("btnMute").onclick = () => {
+            if (audio.volume > 0) {
+                lastVolume = audio.volume;
+                audio.volume = 0;
+                $("volBar").value = 0;
+                $("volText").textContent = "0%";
+                $("btnMute").textContent = "🔇";
+            } else {
+                audio.volume = lastVolume || 0.8;
+                $("volBar").value = Math.round(audio.volume * 100);
+                $("volText").textContent = Math.round(audio.volume * 100) + "%";
+                $("btnMute").textContent = "🔊";
+            }
+        };
+
+        // Seek Bar & Hover Preview
+        $("seekBar").oninput = () => {
+            isSeeking = true;
+            if (Number.isFinite(audio.duration)) {
+                const target = (Number($("seekBar").value) / 1000) * audio.duration;
+                audio.currentTime = target;
+                $("seekCurrent").textContent = formatTime(target);
+            }
+        };
+        $("seekBar").onchange = () => { isSeeking = false; };
+
+        $("seekBar").addEventListener("mousemove", e => {
+            if (!Number.isFinite(audio.duration)) return;
+            const rect = e.target.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            $("seekHoverHint").textContent = "LOMPAT KE " + formatTime(ratio * audio.duration);
+        });
+        $("seekBar").addEventListener("mouseleave", () => {
+            $("seekHoverHint").textContent = "GESER UNTUK SEEK";
+        });
+
+        // Toggle Waktu Berjalan / Tersisa
+        $("timeDisplay").onclick = () => {
+            showRemaining = !showRemaining;
+            $("timeModeLabel").textContent = showRemaining ? "TERSISA" : "BERJALAN";
+        };
+
+        // Event Listeners Elemen Audio
+        audio.onplay = () => {
+            $("badgeStatus").textContent = "PLAYING";
+            $("statusDot").className = "w-2.5 h-2.5 rounded-full bg-[#4f7f5e] inline-block";
+            $("btnPlayPause").textContent = "⏸ JEDA";
+            $("vinylDisc").classList.remove("vinyl-paused");
+            renderPlaylist();
+        };
+
+        audio.onpause = () => {
+            if (audio.currentTime > 0) {
+                $("badgeStatus").textContent = "PAUSED";
+                $("statusDot").className = "w-2.5 h-2.5 rounded-full bg-[#c48a32] inline-block";
+            }
+            $("btnPlayPause").textContent = "▶ PUTAR";
+            $("vinylDisc").classList.add("vinyl-paused");
+            renderPlaylist();
+        };
+
+        audio.onended = () => {
+            const next = getNextTrackIndex(1);
+            if (next >= 0) playTrack(next);
+            else {
+                $("badgeStatus").textContent = "STOPPED";
+                $("btnPlayPause").textContent = "▶ PUTAR";
+                $("vinylDisc").classList.add("vinyl-paused");
+                renderPlaylist();
+            }
+        };
+
+        audio.ontimeupdate = () => {
+            const dur = audio.duration;
+            const cur = audio.currentTime;
+            $("seekCurrent").textContent = formatTime(cur);
+            if (Number.isFinite(dur)) $("seekTotal").textContent = formatTime(dur);
+
+            if (showRemaining && Number.isFinite(dur)) {
+                $("timeValue").textContent = "-" + formatTime(dur - cur);
+            } else {
+                $("timeValue").textContent = formatTime(cur);
+            }
+
+            if (!isSeeking && Number.isFinite(dur) && dur > 0) {
+                $("seekBar").value = (cur / dur) * 1000;
+            }
+        };
+
+        audio.onerror = () => {
+            if (currentIndex >= 0) {
+                showToast("Gagal memutar file audio ini");
+            }
+        };
+
+        // =========================================================================
+        // DUAL-MODE AUDIO VISUALIZER (BARS, WAVE, MATRIX)
+        // =========================================================================
+        document.querySelectorAll(".viz-mode-btn").forEach(btn => {
+            btn.onclick = () => {
+                vizMode = btn.dataset.viz;
+                document.querySelectorAll(".viz-mode-btn").forEach(b => {
+                    const active = b.dataset.viz === vizMode;
+                    b.style.backgroundColor = active ? "#c85a32" : "transparent";
+                    b.style.color = active ? "#ffffff" : "#b8b2a6";
+                });
+            };
+        });
+
+        const canvas = $("vizCanvas");
+        const ctx2d = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            canvas.width = Math.max(100, Math.floor(rect.width));
+            canvas.height = Math.max(50, Math.floor(rect.height));
+        }
+        window.addEventListener("resize", resizeCanvas);
+        resizeCanvas();
+
+        function renderVisualizer() {
+            requestAnimationFrame(renderVisualizer);
+            const w = canvas.width;
+            const h = canvas.height;
+            ctx2d.clearRect(0, 0, w, h);
+
+            let freqData = null;
+            let waveData = null;
+
+            if (analyser && !audio.paused) {
+                freqData = new Uint8Array(analyser.frequencyBinCount);
+                analyser.getByteFrequencyData(freqData);
+                waveData = new Uint8Array(analyser.fftSize);
+                analyser.getByteTimeDomainData(waveData);
+            }
+
+            if (vizMode === "bars") {
+                const barCount = 24;
+                const barW = Math.floor(w / barCount);
+                for (let i = 0; i < barCount; i++) {
+                    let norm = 0;
+                    if (freqData) {
+                        const bin = Math.floor(Math.pow(i / barCount, 1.5) * 64) + 1;
+                        let maxVal = 0;
+                        for (let k = bin; k < bin + 3; k++) maxVal = Math.max(maxVal, freqData[k] || 0);
+                        norm = maxVal / 255;
+                    }
+                    const barH = Math.round(norm * (h - 6));
+                    peaks[i] = Math.max(barH, peaks[i] - 0.85);
+
+                    // Segmen batang warna Matte Studio (Sage -> Ochre -> Terracotta)
+                    for (let y = 0; y < barH; y += 4) {
+                        const ratio = y / h;
+                        ctx2d.fillStyle = ratio < 0.5 ? "#6b8f71" : ratio < 0.8 ? "#d49a45" : "#c85a32";
+                        ctx2d.fillRect(i * barW + 2, h - y - 3, Math.max(2, barW - 4), 3);
+                    }
+
+                    // Garis Puncak (Falling Peak)
+                    ctx2d.fillStyle = "#f7f5f0";
+                    ctx2d.fillRect(i * barW + 2, h - peaks[i] - 4, Math.max(2, barW - 4), 2);
+                }
+            } else if (vizMode === "wave") {
+                ctx2d.lineWidth = 2.5;
+                ctx2d.strokeStyle = "#d49a45";
+                ctx2d.beginPath();
+                if (waveData) {
+                    const sliceW = w / waveData.length;
+                    let x = 0;
+                    for (let i = 0; i < waveData.length; i++) {
+                        const v = waveData[i] / 128.0;
+                        const y = (v * h) / 2;
+                        if (i === 0) ctx2d.moveTo(x, y);
+                        else ctx2d.lineTo(x, y);
+                        x += sliceW;
+                    }
+                } else {
+                    ctx2d.moveTo(0, h / 2);
+                    ctx2d.lineTo(w, h / 2);
+                }
+                ctx2d.stroke();
+            } else if (vizMode === "matrix") {
+                const cols = 20;
+                const rows = 8;
+                const cellW = w / cols;
+                const cellH = h / rows;
+                for (let c = 0; c < cols; c++) {
+                    let level = 0;
+                    if (freqData) {
+                        const idx = Math.floor((c / cols) * 60) + 1;
+                        level = Math.round((freqData[idx] / 255) * rows);
+                    }
+                    for (let r = 0; r < rows; r++) {
+                        const active = (rows - r) <= level;
+                        ctx2d.fillStyle = active
+                            ? (r < 2 ? "#c85a32" : r < 5 ? "#d49a45" : "#6b8f71")
+                            : "#2c2a27";
+                        ctx2d.fillRect(c * cellW + 2, r * cellH + 2, cellW - 4, cellH - 4);
+                    }
+                }
+            }
+        }
+
+        // =========================================================================
+        // EVENT HANDLERS TAMBAHAN (UPLOAD, DRAG-DROP, MODAL, KEYBOARD)
+        // =========================================================================
+        $("btnAddFiles").onclick = () => $("fileInput").click();
+        $("fileInput").onchange = e => {
+            addAudioFiles(e.target.files);
+            e.target.value = "";
+        };
+
+        $("btnRemoveSelected").onclick = () => {
+            if (selectedIndex >= 0) removeTrackAt(selectedIndex);
+            else showToast("Pilih lagu terlebih dahulu untuk dihapus");
+        };
+
+        $("btnClearAll").onclick = () => {
+            if (!playlist.length) return;
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            playlist.forEach(t => URL.revokeObjectURL(t.url));
+            playlist = [];
+            currentIndex = -1;
+            selectedIndex = -1;
+            resetDeckDisplay();
+            renderPlaylist();
+            showToast("Semua lagu dibersihkan");
+        };
+
+        $("searchInput").oninput = () => renderPlaylist();
+
+        // Modal Shortcut
+        $("btnShortcutModal").onclick = () => {
+            $("shortcutModal").classList.remove("hidden");
+            $("shortcutModal").classList.add("flex");
+        };
+        $("btnCloseShortcut").onclick = () => {
+            $("shortcutModal").classList.add("hidden");
+            $("shortcutModal").classList.remove("flex");
+        };
+        $("shortcutModal").onclick = e => {
+            if (e.target === $("shortcutModal")) $("btnCloseShortcut").click();
+        };
+
+        // Drag & Drop Global
+        let dragCounter = 0;
+        window.addEventListener("dragenter", e => {
+            e.preventDefault();
+            dragCounter++;
+            $("dropOverlay").classList.remove("hidden");
+            $("dropOverlay").classList.add("flex");
+        });
+        window.addEventListener("dragleave", e => {
+            dragCounter--;
+            if (dragCounter <= 0) {
+                dragCounter = 0;
+                $("dropOverlay").classList.add("hidden");
+                $("dropOverlay").classList.remove("flex");
+            }
+        });
+        window.addEventListener("dragover", e => e.preventDefault());
+        window.addEventListener("drop", e => {
+            e.preventDefault();
+            dragCounter = 0;
+            $("dropOverlay").classList.add("hidden");
+            $("dropOverlay").classList.remove("flex");
+            if (e.dataTransfer && e.dataTransfer.files) {
+                addAudioFiles(e.dataTransfer.files);
+            }
+        });
+
+        // Pintasan Keyboard Global
+        window.addEventListener("keydown", e => {
+            if (e.target.tagName === "INPUT" && e.target.type === "text") return;
+            if (e.target.tagName === "INPUT" && e.target.type === "range") return;
+
+            if (e.code === "Space" && e.target.tagName !== "BUTTON") {
+                e.preventDefault();
+                $("btnPlayPause").click();
+            } else if (e.code === "ArrowRight") {
+                e.preventDefault();
+                if (Number.isFinite(audio.duration)) {
+                    audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+                }
+            } else if (e.code === "ArrowLeft") {
+                e.preventDefault();
+                audio.currentTime = Math.max(0, audio.currentTime - 5);
+            } else if (e.code === "ArrowUp") {
+                e.preventDefault();
+                const nextVol = Math.min(100, Number($("volBar").value) + 5);
+                $("volBar").value = nextVol;
+                $("volBar").dispatchEvent(new Event("input"));
+            } else if (e.code === "ArrowDown") {
+                e.preventDefault();
+                const nextVol = Math.max(0, Number($("volBar").value) - 5);
+                $("volBar").value = nextVol;
+                $("volBar").dispatchEvent(new Event("input"));
+            } else if (e.key.toLowerCase() === "m") {
+                $("btnMute").click();
+            }
+        });
+
+        // Mulai render awal & loop visualizer saat window onload
+        window.onload = () => {
+            renderPlaylist();
+            resizeCanvas();
+            renderVisualizer();
+        };
+    </script>
+</body>
+
+</html>

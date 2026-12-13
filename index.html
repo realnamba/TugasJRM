@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kumpulan Tugas</title>
+    <style>
+        :root {
+            --kertas: #f3efe6;
+            --kartu: #fffcf8;
+            --tinta: #1f2421;
+            --redup: #6f685f;
+            --garis: #ddd6c8;
+            --hijau: #3d5c4e;
+            --hijau-lembut: #e7efe9;
+        }
+
+        * { box-sizing: border-box; }
+
+        html, body {
+            margin: 0;
+            min-height: 100%;
+            background: var(--kertas);
+            color: var(--tinta);
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        button, a { font: inherit; }
+
+        .beranda {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 36px 20px 64px;
+        }
+
+        .judul {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: flex-end;
+            margin-bottom: 28px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--garis);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .sub {
+            margin: 6px 0 0;
+            color: var(--redup);
+            font-size: 15px;
+        }
+
+        .petunjuk {
+            margin: 10px 0 0;
+            color: var(--hijau);
+            font-size: 14px;
+        }
+
+        .kelompok { margin-top: 28px; }
+
+        .kelompok h2 {
+            margin: 0 0 12px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--redup);
+        }
+
+        .rak {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+        }
+
+        .kotak {
+            background: var(--kartu);
+            border: 1px solid var(--garis);
+            border-radius: 12px;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 148px;
+            text-align: left;
+        }
+
+        .nomor {
+            display: inline-flex;
+            align-items: center;
+            width: fit-content;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--hijau-lembut);
+            color: var(--hijau);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .kotak h3 {
+            margin: 0;
+            font-size: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .kotak p {
+            margin: 0;
+            color: var(--redup);
+            font-size: 14px;
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .buka {
+            align-self: flex-start;
+            border: 1px solid var(--hijau);
+            background: var(--hijau);
+            color: #f7f4ee;
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+
+        .buka:hover { background: #314c40; }
+
+        .panggung {
+            display: none;
+            height: 100vh;
+            flex-direction: column;
+            background: var(--kertas);
+        }
+
+        body.buka .beranda { display: none; }
+        body.buka .panggung { display: flex; }
+
+        .palang {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 0 14px;
+            border-bottom: 1px solid var(--garis);
+            background: var(--kartu);
+        }
+
+        .palang-kiri, .palang-kanan {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .kembali, .tab {
+            border: 1px solid var(--garis);
+            background: var(--kertas);
+            color: var(--tinta);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .kembali:hover, .tab:hover { border-color: #c9c0b0; }
+
+        #nama-tugas {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        iframe {
+            flex: 1;
+            width: 100%;
+            border: 0;
+            background: white;
+        }
+    </style>
+</head>
+<body>
+    <main class="beranda">
+        <header class="judul">
+            <div>
+                <h1>Kumpulan Tugas</h1>
+                <p class="sub">Tugas 1 sampai 11, lalu UAS, dipisah per kotak.</p>
+                <p class="petunjuk" id="petunjuk" hidden>Jalankan file jalankan.bat dulu supaya tugas PHP dan UAS bisa dibuka.</p>
+            </div>
+        </header>
+        <div id="daftar"></div>
+    </main>
+
+    <section class="panggung" id="panggung">
+        <div class="palang">
+            <div class="palang-kiri">
+                <button class="kembali" id="kembali" type="button">Kembali</button>
+                <h2 id="nama-tugas"></h2>
+            </div>
+            <div class="palang-kanan">
+                <a class="tab" id="tab" href="#" target="_blank" rel="noopener">Buka di tab baru</a>
+            </div>
+        </div>
+        <iframe id="layar" title="Tugas"></iframe>
+    </section>
+
+    <script>
+        const tugas = [
+            { kelompok: "Permainan", nomor: "Tugas 2", nama: "Kuis Interaktif", catatan: "Uji wawasan, 10 pertanyaan.", tautan: "Tugas 2/index.html" },
+            { kelompok: "Permainan", nomor: "Tugas 5", nama: "AI Vision Challenge", catatan: "Tantangan tebak objek lewat kamera.", tautan: "Tugas 5/index.php" },
+            { kelompok: "Permainan", nomor: "Tugas 6", nama: "Chess", catatan: "Permainan catur.", tautan: "Tugas 6/index.html" },
+            { kelompok: "Permainan", nomor: "Tugas 8", nama: "Solara Snek", catatan: "Permainan ular.", tautan: "Tugas 8/ularkadut.html" },
+            { kelompok: "Permainan", nomor: "Tugas 9", nama: "Khatulistiwa", catatan: "Teka-teki geografi 25×25.", tautan: "Tugas 9/TTS.html" },
+            { kelompok: "Permainan", nomor: "Tugas 10", nama: "Gridblok", catatan: "Susun blok jatuh.", tautan: "Tugas 10/tetris.html" },
+            { kelompok: "Suara", nomor: "Tugas 4", nama: "AI TTS Engine", catatan: "Teks menjadi suara bahasa Indonesia.", tautan: "Tugas 4/index.php" },
+            { kelompok: "Suara", nomor: "Tugas 7", nama: "Webamp", catatan: "Pemutar audio.", tautan: "Tugas 7/webMP.html" },
+            { kelompok: "Sistem", nomor: "Tugas 1", nama: "Manajemen Aset", catatan: "Unggah dan kelola berkas.", tautan: "Tugas 1/index.php" },
+            { kelompok: "Sistem", nomor: "Tugas 3", nama: "AI Network & Server Scanner", catatan: "Pemeriksaan jaringan dan server.", tautan: "Tugas 3/index.php" },
+            { kelompok: "Sistem", nomor: "Tugas 11", nama: "ArsipKarya", catatan: "Katalog aset digital.", tautan: "Tugas 11/index.php" },
+            { kelompok: "Sistem", nomor: "Tugas UAS", nama: "Arsip Sejarah Indonesia", catatan: "Bacaan dan kelola artikel sejarah.", tautan: "http://127.0.0.1:3000/" }
+        ];
+
+        const wadah = document.getElementById("daftar");
+        const kelompok = ["Permainan", "Suara", "Sistem"];
+
+        kelompok.forEach((nama) => {
+            const bagian = document.createElement("section");
+            bagian.className = "kelompok";
+            const heading = document.createElement("h2");
+            heading.textContent = nama;
+            const rak = document.createElement("div");
+            rak.className = "rak";
+            tugas.filter((item) => item.kelompok === nama).forEach((item) => {
+                const kotak = document.createElement("article");
+                kotak.className = "kotak";
+                const nomor = document.createElement("span");
+                nomor.className = "nomor";
+                nomor.textContent = item.nomor;
+                const judul = document.createElement("h3");
+                judul.textContent = item.nama;
+                const catatan = document.createElement("p");
+                catatan.textContent = item.catatan;
+                const tombol = document.createElement("button");
+                tombol.className = "buka";
+                tombol.type = "button";
+                tombol.textContent = "Buka";
+                tombol.addEventListener("click", () => tampilkan(item));
+                kotak.append(nomor, judul, catatan, tombol);
+                rak.append(kotak);
+            });
+            bagian.append(heading, rak);
+            wadah.append(bagian);
+        });
+
+        const layar = document.getElementById("layar");
+        const namaTugas = document.getElementById("nama-tugas");
+        const tab = document.getElementById("tab");
+
+        function tampilkan(item) {
+            namaTugas.textContent = item.nomor + " · " + item.nama;
+            tab.href = item.tautan;
+            layar.src = item.tautan;
+            document.body.classList.add("buka");
+            layar.addEventListener("load", () => layar.focus(), { once: true });
+        }
+
+        function tutup() {
+            document.body.classList.remove("buka");
+            layar.src = "about:blank";
+        }
+
+        document.getElementById("kembali").addEventListener("click", tutup);
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && document.body.classList.contains("buka")) tutup();
+        });
+
+        if (location.protocol === "file:") {
+            document.getElementById("petunjuk").hidden = false;
+        }
+    </script>
+</body>
+</html>
